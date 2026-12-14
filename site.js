@@ -77,6 +77,20 @@
   var fromTest = /[?&]testas=([0-8])(&|$)/.exec(location.search);
   if (fromTest) fillMessage(fromTest[1]);
 
+  /* A copy of each form goes to the CRM, if site.json has its address. The email
+     is sent separately, so a problem with the CRM never loses a message. */
+  function copyToCrm(url, data) {
+    if (url && navigator.sendBeacon) navigator.sendBeacon(url, JSON.stringify(data));
+  }
+  var contactForm = $('form[name="contact"]');
+  if (contactForm) contactForm.addEventListener("submit", function () {
+    var f = contactForm.elements;
+    copyToCrm(contactForm.dataset.crm, {
+      form: "contact", _honey: f._honey.value, type: f.type.value, name: f.name.value,
+      email: f.email.value, phone: f.phone.value, message: f.message.value
+    });
+  });
+
   $$(".quiz").forEach(setUpQuiz);
   setUpConsent();
 
@@ -155,6 +169,12 @@
       var button = $("button", form), error = $(".q-error", form);
       button.disabled = true;
       error.hidden = true;
+      copyToCrm(quiz.dataset.crm, {
+        form: "test", _honey: form.elements._honey.value, email: form.elements.email.value,
+        score: score + " / " + items.length,
+        fixes: problems.map(function (p) { return p.title; }).join("; "),
+        marketing: form.elements.marketing.checked
+      });
       fetch("https://formsubmit.co/ajax/" + quiz.dataset.email, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },

@@ -502,6 +502,14 @@ content:
         label: "Paragraphs"
         type: text
         list: true
+    - name: crm_heading
+      label: "CRM heading (shown only when a CRM address is set)"
+      type: string
+      required: true
+    - name: crm_text
+      label: "CRM text (shown only when a CRM address is set)"
+      type: text
+      required: true
     - name: cookies_heading
       label: "Cookies heading"
       type: string
@@ -607,6 +615,10 @@ content:
     label: "Address"
     type: string
     description: "Shown in the contact section and privacy policy."
+  - name: crm_form_url
+    label: "CRM form address"
+    type: string
+    description: "Copy it from Settings in the CRM. Both forms then create deals there too. Leave empty to turn this off."
   - name: google_verification
     label: "Google Search Console code"
     type: string

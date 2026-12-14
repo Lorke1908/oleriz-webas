@@ -152,7 +152,7 @@
     <p>{{site.office}}</p>
 {{/site.office}}
   </div>
-  <form name="contact" method="POST" action="https://formsubmit.co/{{site.email}}">
+  <form name="contact" method="POST" action="https://formsubmit.co/{{site.email}}" data-crm="{{site.crm_form_url}}">
     <input type="hidden" name="_subject" value="{{contact.form_subject}}">
     <input type="hidden" name="_next" value="{{paths.url_thanks}}">
     <input type="hidden" name="_captcha" value="false">

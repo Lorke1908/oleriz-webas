@@ -304,6 +304,8 @@
         ]
       }
     ],
+    "crm_heading": "Užklausų sistema",
+    "crm_text": "Formų užklausas ir susirašinėjimo informaciją saugome savo užklausų sistemoje, kuri laikoma „Cloudflare“ serveriuose. Apie naują užklausą gauname pranešimą per „Telegram“. Jame matomas tik vardas arba įmonės pavadinimas. Jei paprašote su jumis nebesusisiekti, jūsų duomenis ištriname ir pasiliekame tik el. pašto adresą, kad daugiau nerašytume.",
     "cookies_heading": "Slapukai",
     "cookies_none": "Ši svetainė nenaudoja statistikos ar reklamos slapukų.",
     "cookies_used": "Statistikos ir reklamos įrankius įjungiame tik gavę jūsų sutikimą. Pasirinkimą išsaugome jūsų naršyklėje ir jį bet kada galite pakeisti puslapio apačioje paspaudę „Slapukų nustatymai“.",

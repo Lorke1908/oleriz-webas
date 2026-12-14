@@ -38,6 +38,9 @@ Both forms are delivered by [FormSubmit](https://formsubmit.co) to the email in 
 settings. The first message triggers a confirmation email that must be accepted once.
 Test results arrive with the subject “Svetainės testas”.
 
+With a CRM form address in Site settings, both forms also send a copy to the CRM and the
+privacy policy gains a section about it. The email does not depend on the CRM.
+
 ## Tracking and cookies
 
 With no tracking IDs the site sets no analytics or advertising cookies and shows no
