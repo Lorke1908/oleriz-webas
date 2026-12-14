@@ -1,271 +1,329 @@
 {
   "meta": {
-    "title": "Oleriz — personalo atranka, kuri tinka",
-    "description": "Oleriz — personalo atrankos agentūra, įdarbinanti patikrintus specialistus pozicijose, kuriose jie lieka. Peržiūrėkite skelbimus arba ieškokite darbuotojo su mumis.",
-    "roles_title": "Darbo skelbimai — Oleriz",
-    "roles_description": "Visos pozicijos, kurioms šiuo metu ieškome žmonių, su tikrais atlyginimo rėžiais. Filtruokite pagal sritį ir kandidatuokite tiesiogiai.",
-    "candidates_title": "Kandidatams — Oleriz",
-    "candidates_description": "Kaip vyksta atranka, kai kandidatuojate per Oleriz: kas vyksta kiekviename žingsnyje, ką įsipareigojame ir kiek tai jums kainuoja (nieko).",
-    "thanks_title": "Žinutė išsiųsta — Oleriz",
-    "thanks_description": "Ačiū, kad parašėte."
+    "title": "Facebook reklama ir svetainių kūrimas | Oleriz",
+    "description": "Kuriame Facebook reklamas, prie kurių žmonės sustoja, ir svetaines, kuriose jie palieka užklausą. Lietuviškai, Lietuvos įmonėms.",
+    "thanks_title": "Žinutė išsiųsta | Oleriz",
+    "thanks_description": "Ačiū, kad parašėte.",
+    "test_title": "Ar jūsų svetainė pasiruošusi reklamai? Nemokamas testas | Oleriz",
+    "test_description": "Aštuoni klausimai, viena minutė. Sužinokite, ką svetainėje pataisyti prieš leidžiant pinigus Facebook reklamai.",
+    "privacy_title": "Privatumo politika | Oleriz",
+    "privacy_description": "Kokius duomenis renka Oleriz, kam juos naudoja ir kokias teises turite."
   },
   "brand": {
-    "name_start": "oleriz",
-    "name_end": "."
+    "name": "oleriz"
   },
   "nav": {
-    "employers": "Darbdaviams",
+    "ads": "Reklama",
+    "websites": "Svetainės",
+    "test": "Testas",
     "process": "Kaip dirbame",
-    "candidates": "Kandidatams",
-    "roles": "Darbo skelbimai",
-    "cta": "Ieškoti darbuotojo",
-    "menu_label": "Atidaryti meniu"
+    "faq": "Klausimai",
+    "cta": "Aptarti projektą",
+    "menu_label": "Meniu",
+    "skip": "Pereiti prie turinio"
   },
   "hero": {
-    "status": "",
-    "heading": "Tinkamas žmogus tinkamoje vietoje,",
-    "heading_accent": "ir kitąmet vis dar su jumis.",
-    "intro": "Oleriz — personalo atrankos agentūra įmonėms, pavargusioms nuo lėtų atrankų ir netinkamų kandidatų. Su kiekvienu kandidatu susitinkame anksčiau nei jūs, todėl kalbatės tik su tais, kurie verti jūsų laiko.",
-    "cta_primary": "Ieškoti darbuotojo",
-    "cta_secondary": "Peržiūrėti skelbimus",
-    "stats": [
-      {
-        "value": "230+",
-        "label": "įdarbintų specialistų"
-      },
-      {
-        "value": "14 d.",
-        "label": "vidutiniškai iki kandidatų sąrašo"
-      },
-      {
-        "value": "92 %",
-        "label": "po metų vis dar dirba"
-      }
-    ],
-    "card": {
-      "title": "Vyresnysis buhalteris",
-      "badge": "Nauja šią savaitę",
-      "firm": "Gamybos įmonių grupė · 400 darbuotojų",
-      "tags": [
-        "Visa darbo diena",
-        "Hibridinis",
-        "Finansai"
-      ],
-      "salary": "3 200–3 800 €",
-      "salary_note": "bruto / mėn.",
-      "cta": "Žiūrėti skelbimą"
-    }
+    "heading": "Sustabdome nykštį.",
+    "intro": "Kuriame Facebook reklamas, prie kurių žmonės sustoja, ir svetaines, kuriose jie palieka užklausą.",
+    "cta": "Aptarti projektą",
+    "sponsored": "Remiama"
   },
-  "promises": {
-    "eyebrow": "Kodėl Oleriz",
-    "heading": "Viena agentūra, du pažadai",
-    "intro": "Gera atranka veikia į abi puses. Įmonės gauna žmones, kurie lieka; kandidatai — darbą, kurio iš tikrųjų nori.",
-    "employers": {
-      "heading": "Darbdaviams",
-      "intro": "Nustokite naršyti šimtą gyvenimo aprašymų, kad rastumėte tris vertus skambučio.",
-      "points": [
-        "Su kiekvienu kandidatu pasikalbame ir patikriname rekomendacijas dar prieš jums jį pamatant",
-        "3–5 žmonių sąrašas, o ne krūva paraiškų",
-        "Atlyginimų palyginimas rinkoje, kad pasiūlymas pataikytų iš pirmo karto",
-        "Pakeitimo garantija, jei įdarbinimas nepasiteisintų"
-      ],
-      "cta": "Pradėti paiešką"
+  "examples": [
+    {
+      "art": "donut",
+      "name": "Skylė",
+      "text": "Spurgos dar šiltos. Kas rytą nuo septynių.",
+      "headline": "24 spurgos į biurą",
+      "button": "Užsisakyti"
     },
-    "candidates": {
-      "heading": "Kandidatams",
-      "intro": "Jokio dingimo be žinios, jokių paslaptingų pozicijų, jokių CV, išsiųstų be jūsų sutikimo.",
-      "points": [
-        "Tikri atlyginimo rėžiai kiekviename skelbime",
-        "Sąžiningas grįžtamasis ryšys po kiekvieno pokalbio, per 48 valandas",
-        "Jūsų CV niekada nesiunčiamas be aiškaus jūsų sutikimo",
-        "Nemokama — kandidatai mums nemoka nieko"
-      ],
-      "cta": "Peržiūrėti skelbimus"
+    {
+      "art": "glasses",
+      "name": "Optika Lęšis",
+      "text": "Pasimatuokite penkis rėmelius namuose.",
+      "headline": "Rėmeliai į namus",
+      "button": "Išsirinkti"
+    },
+    {
+      "art": "kettle",
+      "name": "Salė 16",
+      "text": "Pirma treniruotė be įsipareigojimų.",
+      "headline": "Išbandykite salę",
+      "button": "Registruotis"
+    },
+    {
+      "art": "cactus",
+      "name": "Dygliai",
+      "text": "Augalas, kuris atleis, jei pamiršite palaistyti.",
+      "headline": "Kaktusai su vazonu",
+      "button": "Pirkti"
     }
+  ],
+  "story": {
+    "word_1": "Pamatė.",
+    "word_2": "Paspaudė.",
+    "word_3": "Parašė.",
+    "site_heading": "Spurgos dar šiltos.",
+    "site_text": "Pasirinkite dėžutę, o mes atvešime iki devintos ryto.",
+    "site_button": "Užsisakyti dėžutę",
+    "toast_title": "Nauja užklausa",
+    "toast_text": "„Reikia 24 spurgų penktadieniui.“"
   },
-  "process": {
-    "eyebrow": "Kaip dirbame",
-    "heading": "Nuo užduoties iki pasirašyto pasiūlymo per keturis žingsnius",
-    "intro": "Užsitęsusi paieška kainuoja brangiau nei bet koks atlygis. Štai kaip neleidžiame jai sustoti.",
-    "steps": [
-      {
-        "heading": "Pokalbis dėl poreikio",
-        "body": "45 minutės apie poziciją, komandą ir tai, ką jums reiškia „puikus“ kandidatas — ne vien apie pareigybės aprašymą."
-      },
-      {
-        "heading": "Paieška ir atranka",
-        "body": "Kreipiamės į žmones tiesiogiai, kalbamės su kiekvienu kandidatu, o rekomendacijas tikriname iš karto, ne paskutinę minutę."
-      },
-      {
-        "heading": "Kandidatų sąrašas",
-        "body": "3–5 patikrinti kandidatai per dvi savaites, kiekvienas su mūsų vertinimu raštu ir atlyginimo lūkesčiais."
-      },
-      {
-        "heading": "Pasiūlymas ir įsiliejimas",
-        "body": "Pasirūpiname derybomis ir palaikome ryšį pirmąsias 90 dienų, kad viskas prigytų."
-      }
-    ]
-  },
-  "candidates_page": {
-    "eyebrow": "Kandidatams",
-    "heading": "Kaip vyksta atranka, kai einate per mus",
-    "intro": "Dauguma agentūrų palieka jus spėlioti. Štai kas vyksta nuo paraiškos iki pirmos darbo dienos — ir ką kiekviename žingsnyje įsipareigojame.",
-    "steps_heading": "Nuo paraiškos iki pirmos darbo dienos",
-    "steps_intro": "Šeši žingsniai, ir visada žinote, kuriame esate.",
-    "steps": [
-      {
-        "heading": "Kandidatuojate",
-        "body": "Kandidatuokite į skelbimą iš mūsų sąrašo arba atsiųskite atvirą paraišką, jei kol kas niekas netinka. Pradžiai užtenka CV — jokių motyvacinių laiškų ar anketų."
-      },
-      {
-        "heading": "Tikras pokalbis",
-        "body": "30 minučių pokalbis per tris darbo dienas. Klausiame, ko iš tikrųjų norite toliau: koks darbas, koks atlyginimas, kiek kelio iki jo ir dėl ko tikrai nesiderėsite."
-      },
-      {
-        "heading": "Klausiame prieš siųsdami",
-        "body": "Jei pozicija tinka, pasakome, kas yra darbdavys ir kodėl, mūsų manymu, tai jums tiktų. Jūsų CV niekur nekeliauja, kol nepasakote „taip“ būtent tai įmonei."
-      },
-      {
-        "heading": "Pokalbis su pasiruošimu",
-        "body": "Prieš susitikimą gaunate pareigybės aprašymą, kas dalyvaus pokalbyje, kaip jis vyks ir koks atlyginimo rėžis. Vietoje neturi laukti jokių netikėtumų."
-      },
-      {
-        "heading": "Atsakymas per 48 valandas",
-        "body": "Po kiekvieno pokalbio, nesvarbu, koks sprendimas. Jei atsakymas neigiamas, sužinote tikrą priežastį, o ne kad „pasirinko kitą“."
-      },
-      {
-        "heading": "Pasiūlymas ir pirmosios 90 dienų",
-        "body": "Deramės mes, todėl jums nereikia ginčytis dėl savo atlyginimo. Vėliau palaikome ryšį pirmuosius tris mėnesius."
-      }
-    ],
-    "promises_heading": "Ką įsipareigojame",
-    "promises": [
-      "Tikri atlyginimo rėžiai kiekviename skelbime, dar prieš kandidatuojant",
-      "Sąžiningas grįžtamasis ryšys po kiekvieno pokalbio, per 48 valandas",
-      "Jūsų CV niekada nesiunčiamas be aiškaus sutikimo — atskirai kiekvienai įmonei",
-      "Visiškai nemokama — kandidatai mums nemoka nieko",
-      "Konfidencialu nuo pradžios iki pabaigos, taip pat ir nuo dabartinio darbdavio"
-    ],
-    "faq_heading": "Ką dažniausiai klausia kandidatai",
-    "faq": [
-      {
-        "question": "Ar man tai kainuoja?",
-        "answer": "Ne, ir niekada nekainuos. Atlygį moka įdarbinanti įmonė. Jūsų atlyginimui tai neturi jokios įtakos — jis nėra išskaičiuojamas iš to, ką jums pasiūlo."
-      },
-      {
-        "question": "Ar sužinos mano dabartinis darbdavys?",
-        "answer": "Iš mūsų — ne. Niekada nesiunčiame jūsų CV be aiškaus sutikimo būtent tai įmonei, o jūs galite įvardyti darbdavius, kurių paieškoje reikia vengti."
-      },
-      {
-        "question": "O jei netinku pozicijai, į kurią kandidatavau?",
-        "answer": "Pasakome sąžiningai ir paaiškiname kodėl. Jei netrukus atsiras tinkamesnė pozicija, jus prisiminsime — su jūsų leidimu, o ne įtraukdami į naujienlaiškį."
-      },
-      {
-        "question": "Kiek laiko tai paprastai trunka?",
-        "answer": "Nuo pirmo pokalbio iki pasirašyto pasiūlymo dažniausiai praeina trys–šešios savaitės, priklausomai nuo to, kaip greitai juda darbdavys. Jų terminus pasakome iš karto, o ne paliekame jūsų laukti."
-      },
-      {
-        "question": "Kaip turėtų atrodyti mano CV?",
-        "answer": "Užtenka paprasto ir atnaujinto. Jei prieš siunčiant ką nors verta sustiprinti, pasakome ką ir kodėl — patys tyliai jo neperrašome."
-      }
-    ]
-  },
-  "roles": {
-    "eyebrow": "Šiuo metu ieškome",
-    "heading": "Darbo skelbimai",
-    "intro": "Kiekviename skelbime nurodomas tikras atlyginimo rėžis. Kandidatuokite tiesiogiai arba atsiųskite atvirą paraišką, jei kol kas niekas netinka.",
-    "empty_message": "Šioje srityje šiuo metu atvirų pozicijų nėra — užsukite vėliau arba atsiųskite atvirą paraišką.",
-    "note_before": "Nieko tinkamo?",
-    "note_link": "Atsiųskite atvirą paraišką",
-    "note_after": "ir susisieksime, kai atsiras tinkama pozicija.",
-    "show_all": "Visi darbo skelbimai",
-    "page_eyebrow": "Atviros pozicijos",
-    "filter_all": "Visos",
-    "filter_label": "Filtruoti skelbimus pagal sritį",
-    "apply_label": "Kandidatuoti",
-    "error_message": "Skelbimų įkelti nepavyko. Parašykite mums ir atsiųsime dabartinį sąrašą.",
-    "page_heading": "Darbo skelbimai",
-    "page_intro": "Visos pozicijos, kurioms šiuo metu ieškome žmonių. Kiekviename skelbime — tikras atlyginimo rėžis."
-  },
-  "testimonials": {
-    "eyebrow": "Klientų atsiliepimai",
-    "heading": "Ką klientai sako, kai vieta užpildyta",
+  "ads": {
+    "heading": "Facebook reklama",
+    "intro": "Paruošiame skelbimus, paleidžiame juos ir prižiūrime, kad biudžetas eitų ten, iš kur ateina užklausos.",
     "items": [
       {
-        "quote": "„Logistikos vadovo ieškojome penkis mėnesius. Oleriz per tris savaites turėjo pasirašytą pasiūlymą — ir ji vis dar dirba su mumis, jau dvejus metus.“",
-        "author": "Operacijų vadovė",
-        "company": "Logistikos įmonė, 250 darbuotojų"
+        "name": "Skelbimai",
+        "body": "Tekstai ir vaizdai, sukurti lietuviškai ir pritaikyti telefono ekranui."
       },
       {
-        "quote": "„Kandidatų sąraše buvo trys žmonės. Būtume mielai priėmę visus tris. Su agentūra mums taip dar nėra nutikę.“",
-        "author": "Generalinis direktorius",
-        "company": "Inžinerijos įmonė, 80 darbuotojų"
+        "name": "Auditorija",
+        "body": "Parenkame, kuriuose miestuose ir kokiems žmonėms skelbimai rodomi."
+      },
+      {
+        "name": "Matavimas",
+        "body": "Įdiegiame matavimą, kad matytumėte, iš kurio skelbimo atėjo užklausa."
+      },
+      {
+        "name": "Priežiūra",
+        "body": "Silpnus skelbimus išjungiame, o veikiantiems skiriame daugiau biudžeto."
+      }
+    ],
+    "test_headlines": [
+      "Spurgos nuo septynių",
+      "Spurgos dar šiltos",
+      "Spurgos į biurą"
+    ]
+  },
+  "websites": {
+    "heading": "Svetainės",
+    "intro": "Nuo vieno puslapio reklamos kampanijai iki visos įmonės svetainės, kuria telefone naudotis taip pat patogu kaip kompiuteryje.",
+    "items": [
+      {
+        "name": "Tekstai",
+        "body": "Padedame nuspręsti, ką pasakyti pirmiausia, ir parašome lietuviškai."
+      },
+      {
+        "name": "Dizainas",
+        "body": "Kuriame jūsų įmonei, o ne pritaikome paruoštą šabloną."
+      },
+      {
+        "name": "Užklausos",
+        "body": "Lankytojas parašo arba paskambina vienu paspaudimu, o žinutė ateina jums į el. paštą."
+      },
+      {
+        "name": "Atnaujinimas",
+        "body": "Kainas, tekstus ir nuotraukas galėsite pasikeisti patys."
+      }
+    ]
+  },
+  "try": {
+    "heading": "Kaip atrodytų jūsų reklama?",
+    "label": "Įrašykite įmonės pavadinimą",
+    "placeholder": "Jūsų įmonė",
+    "note": "Reklamos ir įmonės šiame puslapyje yra pavyzdžiai, o ne klientų darbai."
+  },
+  "test": {
+    "heading": "Ar jūsų svetainė pasiruošusi reklamai?",
+    "intro": "Aštuoni klausimai, viena minutė. Sužinosite, ką pataisyti, kol dar neišleidote pinigų reklamai.",
+    "yes": "Taip",
+    "no": "Ne",
+    "unsure": "Nežinau",
+    "back": "Atgal",
+    "restart": "Kartoti testą",
+    "result_low": "Reklamą paleisti dar anksti. Dalis pinigų dingtų svetainėje.",
+    "result_mid": "Pagrindas yra. Pataisykite šias vietas ir reklama dirbs geriau.",
+    "result_high": "Svetainė beveik pasiruošusi. Galima galvoti apie reklamą.",
+    "fixes_heading": "Ką pataisyti",
+    "gate_heading": "Gaukite likusius patarimus",
+    "gate_text": "Įrašykite el. paštą ir visas sąrašas atsivers čia pat.",
+    "email_label": "El. paštas",
+    "gate_button": "Rodyti visus patarimus",
+    "gate_note": "Adresą naudosime tik susisiekti dėl šio testo rezultato.",
+    "marketing_label": "Noriu gauti ir Oleriz patarimus bei pasiūlymus el. paštu (nebūtina).",
+    "error": "Išsiųsti nepavyko. Patikrinkite interneto ryšį ir bandykite dar kartą.",
+    "cta": "Aptarti rezultatą",
+    "contact_message": "Svetainės teste surinkome {score} iš 8. Norėtume aptarti, ką pataisyti.",
+    "questions": [
+      {
+        "question": "Ar telefone svetainė atsidaro greičiau nei per tris sekundes?",
+        "fix_title": "Pagreitinkite svetainę telefone",
+        "fix": "Sumažinkite nuotraukas ir pašalinkite nenaudojamus įskiepius. Greitį nemokamai patikrinsite su „PageSpeed Insights“."
+      },
+      {
+        "question": "Ar vos atsidarius puslapiui aišku, ką parduodate?",
+        "fix_title": "Pasakykite, ką parduodate, pirmu sakiniu",
+        "fix": "Antraštėje įvardykite prekę ar paslaugą, o ne šūkį. Parodykite puslapį nepažįstamam žmogui ir po penkių sekundžių paklauskite, ką čia galima nusipirkti."
+      },
+      {
+        "question": "Ar reklama veda į konkrečios prekės ar paslaugos puslapį?",
+        "fix_title": "Neveskite reklamos į pradinį puslapį",
+        "fix": "Kiekvienam pasiūlymui sukurkite atskirą puslapį. Pradiniame žmogui tenka ieškoti to, ką jis jau buvo radęs reklamoje."
+      },
+      {
+        "question": "Ar puslapyje matosi tas pats vaizdas ir pažadas kaip reklamoje?",
+        "fix_title": "Suderinkite puslapį su reklama",
+        "fix": "Pakartokite tą pačią nuotrauką ir tą patį sakinį puslapio viršuje. Žmogus iškart supras, kad pateko ten, kur norėjo."
+      },
+      {
+        "question": "Ar telefone galima paskambinti arba parašyti vienu paspaudimu?",
+        "fix_title": "Padarykite kontaktą vienu paspaudimu",
+        "fix": "Telefono numeris turi būti nuoroda, o mygtukas „Skambinti“ arba „Rašyti“ matomas neslenkant puslapio."
+      },
+      {
+        "question": "Ar lankytojas mato kainą arba bent nuo kiek ji prasideda?",
+        "fix_title": "Parodykite kainą",
+        "fix": "Jei tikslios kainos nurodyti negalite, parašykite „nuo“ ir paaiškinkite, nuo ko ji priklauso. Sulauksite mažiau užklausų iš tų, kuriems per brangu."
+      },
+      {
+        "question": "Ar užklausos formoje yra ne daugiau kaip keturi laukai?",
+        "fix_title": "Sutrumpinkite formą",
+        "fix": "Palikite vardą, kontaktą ir vieną klausimą. Visa kita išsiaiškinsite pokalbio metu."
+      },
+      {
+        "question": "Ar matote, iš kurios reklamos atėjo kiekviena užklausa?",
+        "fix_title": "Įdiekite matavimą",
+        "fix": "Be „Meta“ matavimo nežinosite, kuris skelbimas atneša užklausas. Nepamirškite, kad prieš matuojant reikia lankytojo sutikimo dėl slapukų."
+      }
+    ]
+  },
+  "process": {
+    "heading": "Kaip dirbame",
+    "steps": [
+      {
+        "heading": "Pokalbis",
+        "body": "Papasakojate, ką parduodate, kam ir kas jau išbandyta."
+      },
+      {
+        "heading": "Planas ir kaina",
+        "body": "Raštu gaunate, ką darysime, kiek tai kainuos ir kada bus paruošta."
+      },
+      {
+        "heading": "Kūrimas",
+        "body": "Skelbimus ir svetainę ruošiame kartu. Viską matote ir tvirtinate prieš paleidžiant."
+      },
+      {
+        "heading": "Paleidimas",
+        "body": "Įjungiame reklamą, stebime rezultatus ir paaiškiname juos paprastai."
       }
     ]
   },
   "faq": {
-    "eyebrow": "Dažni klausimai",
-    "heading": "Klausimai, kuriuos išgirstame prieš kiekvieną paiešką",
+    "heading": "Klausimai",
     "items": [
       {
-        "question": "Kiek kainuoja paieška ir kada mokame?",
-        "answer": "Mūsų atlygis — dalis įdarbinto kandidato pirmųjų metų atlyginimo; sąskaitą išrašome tik tada, kai jis pasirašo sutartį. Jokių išankstinių mokesčių ir jokio mokesčio, jei pozicijos neužpildome."
+        "question": "Kiek tai kainuoja?",
+        "answer": "Kaina priklauso nuo to, ar reikia reklamos, svetainės, ar abiejų. Po pirmo pokalbio gausite tikslią sumą raštu, dar prieš pradedant darbus."
       },
       {
-        "question": "Kada pamatysime kandidatus?",
-        "answer": "Daugumai pozicijų 3–5 pakalbintų ir rekomendacijomis patikrintų kandidatų sąrašą gausite per dvi savaites nuo pirmojo pokalbio. Siauresnės srities ar vadovų paieškos gali trukti ilgiau — apie tai pasakome sąžiningai iš karto."
+        "question": "Ar reklamos biudžetas įeina į kainą?",
+        "answer": "Ne. Reklamos biudžetą mokate tiesiogiai „Meta“, o mums mokate už darbą. Taip visada matote, kiek išleista pačiai reklamai."
       },
       {
-        "question": "O jei įdarbinimas nepasiteisins?",
-        "answer": "Kiekvienam įdarbinimui taikoma pakeitimo garantija: jei žmogus išeina garantiniu laikotarpiu, paiešką pakartojame be papildomo mokesčio."
+        "question": "Jau turiu svetainę. Ar reikia naujos?",
+        "answer": "Nebūtinai. Peržiūrėsime turimą ir pasakysime, ar užtenka ją pataisyti, ar reklamai geriau sukurti atskirą puslapį."
       },
       {
-        "question": "Ar kandidatai moka?",
-        "answer": "Niekada. Kandidatams mūsų paslaugos visiškai nemokamos — atlygį moka įdarbinanti įmonė."
+        "question": "Ar galiu užsakyti tik vieną paslaugą?",
+        "answer": "Taip. Galime kurti tik svetainę arba tvarkyti tik reklamą. Jei manysime, kad viena be kitos neveiks, pasakysime iš karto."
       },
       {
-        "question": "Ar paieška konfidenciali?",
-        "answer": "Taip, iš abiejų pusių. Galime vykdyti visiškai konfidencialias paieškas jautriems pakeitimams ir niekada nedaliname kandidato CV be aiškaus jo sutikimo."
+        "question": "Kam priklauso svetainė ir reklamos paskyra?",
+        "answer": "Jums. Reklamos paskyrą kuriame jūsų įmonės vardu, o svetainė lieka jūsų, net jei nuspręsite toliau dirbti be mūsų."
       }
     ]
   },
   "contact": {
-    "eyebrow": "Susisiekime",
-    "heading": "Papasakokite, ko ieškote",
-    "intro": "Aprašykite poziciją keliais sakiniais — per vieną darbo dieną atsakysime ir sąžiningai pasakysime apie terminus, atlyginimo rėžį ir tai, ar esame tinkama agentūra šiai paieškai.",
+    "heading": "Papasakokite, ką parduodate",
+    "intro": "Užtenka kelių sakinių. Atsakysime per vieną darbo dieną.",
     "submit_label": "Siųsti žinutę",
-    "form_note": "Atsakome per vieną darbo dieną. Jūsų duomenimis niekada nesidaliname.",
-    "form_subject": "Nauja užklausa iš svetainės (LT)",
-    "fallback_note": "Kontaktinė forma dar neįjungta. Parašykite mums el. paštu — atsakysime per vieną darbo dieną.",
-    "fallback_cta": "Rašyti mums",
+    "form_note": "Duomenis naudojame tik atsakymui į jūsų žinutę.",
+    "form_subject": "Nauja užklausa iš svetainės",
     "labels": {
-      "name": "Vardas Pavardė",
+      "name": "Vardas",
       "email": "El. paštas",
       "phone": "Telefonas",
+      "optional": "nebūtina",
       "office": "Biuras",
-      "phone_field": "Telefono numeris",
-      "phone_optional": "nebūtina",
-      "type": "Šiuo metu",
-      "type_employer": "Ieškau darbuotojo",
-      "type_candidate": "Ieškau darbo",
+      "type": "Ko reikia?",
       "message": "Žinutė",
-      "message_placeholder": "pvz. Ieškome vyresniojo buhalterio, hibridinis darbas, pradžia per du mėnesius.",
-      "cv": "Gyvenimo aprašymas (CV)",
-      "cv_hint": "PDF arba Word, iki 10 MB."
-    }
+      "message_placeholder": "Pvz., turime baldų dirbtuvę Kaune ir norime daugiau užklausų virtuvėms."
+    },
+    "type_options": [
+      "Reklamos ir svetainės",
+      "Facebook reklamos",
+      "Svetainės",
+      "Dar nežinau"
+    ],
+    "privacy_link": "Privatumo politika"
+  },
+  "privacy": {
+    "heading": "Privatumo politika",
+    "updated": "Atnaujinta 2026 m. gruodžio 13 d.",
+    "controller_heading": "Kas tvarko jūsų duomenis",
+    "company_code_label": "Įmonės kodas",
+    "address_label": "Adresas",
+    "controller_contact": "Dėl savo duomenų rašykite",
+    "sections": [
+      {
+        "heading": "Kokius duomenis gauname",
+        "paragraphs": [
+          "Kontaktų forma: vardas, el. paštas, telefono numeris (jei jį nurodote), pasirinkta paslauga ir žinutės tekstas.",
+          "Svetainės testas: el. paštas, testo rezultatas ir tai, ar sutikote gauti pasiūlymus. Jei el. pašto neįrašote, atsakymai lieka tik jūsų naršyklėje.",
+          "Svetainės lankymas: serveris automatiškai gauna IP adresą ir naršyklės duomenis. Jie reikalingi svetainei parodyti ir apsaugoti."
+        ]
+      },
+      {
+        "heading": "Kam ir kokiu pagrindu juos naudojame",
+        "paragraphs": [
+          "Atsakome į užklausas ir rengiame pasiūlymus. Pagrindas: veiksmai jūsų prašymu prieš sudarant sutartį (BDAR 6 str. 1 d. b punktas).",
+          "Susisiekiame dėl testo rezultato, kurio paprašėte. Pagrindas: veiksmai jūsų prašymu prieš sudarant sutartį (BDAR 6 str. 1 d. b punktas).",
+          "Siunčiame patarimus ir pasiūlymus tik tiems, kas pažymėjo sutikimą. Pagrindas: sutikimas (BDAR 6 str. 1 d. a punktas). Jį galite bet kada atšaukti parašę mums.",
+          "Užtikriname svetainės veikimą ir saugumą. Pagrindas: teisėtas interesas (BDAR 6 str. 1 d. f punktas)."
+        ]
+      },
+      {
+        "heading": "Kas dar gauna duomenis",
+        "paragraphs": [
+          "Formų žinutes mums persiunčia paslauga „FormSubmit“. Svetainė laikoma „GitHub Pages“ serveriuose. Duomenis taip pat tvarko mūsų el. pašto paslaugos teikėjas.",
+          "Dalis šių teikėjų gali tvarkyti duomenis už Europos ekonominės erdvės ribų, taip pat JAV. Duomenų neparduodame."
+        ]
+      },
+      {
+        "heading": "Kiek laiko saugome",
+        "paragraphs": [
+          "Užklausas ir testo rezultatus saugome iki 12 mėnesių nuo paskutinio susirašinėjimo. Jei davėte sutikimą gauti pasiūlymus, adresą saugome, kol sutikimą atšauksite.",
+          "Jei pradedame dirbti kartu, sutarčių ir apskaitos dokumentus saugome tiek, kiek reikalauja įstatymai."
+        ]
+      },
+      {
+        "heading": "Jūsų teisės",
+        "paragraphs": [
+          "Galite paprašyti parodyti, ištaisyti, ištrinti ar perkelti jūsų duomenis, apriboti jų tvarkymą, nesutikti su juo arba atšaukti sutikimą. Atsakysime ne vėliau kaip per mėnesį.",
+          "Jei manote, kad duomenis tvarkome netinkamai, galite pateikti skundą Valstybinei duomenų apsaugos inspekcijai (vdai.lrv.lt)."
+        ]
+      }
+    ],
+    "cookies_heading": "Slapukai",
+    "cookies_none": "Ši svetainė nenaudoja statistikos ar reklamos slapukų.",
+    "cookies_used": "Statistikos ir reklamos įrankius įjungiame tik gavę jūsų sutikimą. Pasirinkimą išsaugome jūsų naršyklėje ir jį bet kada galite pakeisti puslapio apačioje paspaudę „Slapukų nustatymai“.",
+    "cookies_meta": "„Meta Pixel“ (slapukai _fbp ir _fbc, iki 90 dienų) parodo, kurios Facebook reklamos atneša užklausas. Duomenis gauna „Meta Platforms Ireland Ltd“.",
+    "cookies_google": "„Google Analytics“ (slapukai _ga, iki 2 metų) parodo, kaip lankytojai naudojasi svetaine. Duomenis gauna „Google Ireland Ltd“."
+  },
+  "consent": {
+    "text": "Ar galime naudoti slapukus, kad matytume, kurios reklamos veikia? Be sutikimo jų neįjungsime.",
+    "accept": "Sutinku",
+    "decline": "Nesutinku",
+    "settings": "Slapukų nustatymai"
   },
   "footer": {
-    "copyright": "© 2026 Oleriz. Visos teisės saugomos.",
-    "links": {
-      "employers": "Darbdaviams",
-      "roles": "Darbo skelbimai",
-      "candidates": "Kandidatams",
-      "contact": "Kontaktai"
-    }
+    "copyright": "© 2026 Oleriz",
+    "privacy": "Privatumo politika",
+    "test": "Svetainės testas"
   },
   "thanks": {
-    "heading": "Žinutė gauta",
-    "body": "Ačiū, kad parašėte. Į kiekvieną žinutę atsakome per vieną darbo dieną.",
-    "cta": "Grįžti į svetainę"
+    "heading": "Žinutė išsiųsta",
+    "body": "Ačiū, kad parašėte. Atsakysime per vieną darbo dieną.",
+    "cta": "Grįžti į pradžią"
   }
 }

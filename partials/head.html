@@ -1,23 +1,24 @@
 <meta charset="UTF-8">
-<script>
-  /* A reload otherwise returns you to wherever you were, and because
-     scroll-behavior is smooth the page appears to scroll itself. Only skip
-     restoration when no anchor was requested. */
-  if ("scrollRestoration" in history && !location.hash) {
-    history.scrollRestoration = "manual";
-  }
-</script>
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{page.title}}</title>
 <meta name="description" content="{{page.description}}">
 {{#page.noindex}}
 <meta name="robots" content="noindex">
 {{/page.noindex}}
+<meta name="theme-color" content="#FF5B1F">
+<meta property="og:title" content="{{page.title}}">
+<meta property="og:description" content="{{page.description}}">
+<meta property="og:locale" content="lt_LT">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{paths.url_self}}">
+<meta property="og:image" content="{{paths.og_image}}">
+<meta name="twitter:card" content="summary_large_image">
+{{#site.google_verification}}
+<meta name="google-site-verification" content="{{.}}">
+{{/site.google_verification}}
 <link rel="canonical" href="{{paths.url_self}}">
-<link rel="alternate" hreflang="lt" href="{{paths.url_lt}}">
-<link rel="alternate" hreflang="en" href="{{paths.url_en}}">
-<link rel="alternate" hreflang="x-default" href="{{paths.url_lt}}">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&display=swap" rel="stylesheet">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/mona-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/mona-sans-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{paths.styles}}">
+<script>document.documentElement.className = "js";</script>

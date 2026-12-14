@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="{{paths.lang}}">
+<head>
+{{> partials/head.html }}
+</head>
+<body class="legal">
+{{> partials/header.html }}
+
+<main id="main">
+  <div class="legal-title">
+    <h1>{{privacy.heading}}</h1>
+    <p>{{privacy.updated}}</p>
+  </div>
+  <div class="legal-body">
+    <h2>{{privacy.controller_heading}}</h2>
+{{#site.company_name}}
+    <p>{{site.company_name}}</p>
+{{/site.company_name}}
+{{^site.company_name}}
+    <p>Oleriz</p>
+{{/site.company_name}}
+{{#site.company_code}}
+    <p>{{privacy.company_code_label}}: {{site.company_code}}</p>
+{{/site.company_code}}
+{{#site.office}}
+    <p>{{privacy.address_label}}: {{site.office}}</p>
+{{/site.office}}
+    <p>{{privacy.controller_contact}} <a href="mailto:{{site.email}}">{{site.email}}</a>.</p>
+{{#privacy.sections}}
+    <h2>{{heading}}</h2>
+{{#paragraphs}}
+    <p>{{.}}</p>
+{{/paragraphs}}
+{{/privacy.sections}}
+    <h2 id="slapukai">{{privacy.cookies_heading}}</h2>
+{{#paths.tracking}}
+    <p>{{privacy.cookies_used}}</p>
+{{/paths.tracking}}
+{{^paths.tracking}}
+    <p>{{privacy.cookies_none}}</p>
+{{/paths.tracking}}
+{{#site.meta_pixel_id}}
+    <p>{{privacy.cookies_meta}}</p>
+{{/site.meta_pixel_id}}
+{{#site.ga_id}}
+    <p>{{privacy.cookies_google}}</p>
+{{/site.ga_id}}
+  </div>
+</main>
+
+{{> partials/footer.html }}
+</body>
+</html>

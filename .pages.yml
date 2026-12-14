@@ -1,1353 +1,577 @@
-# Config for Pages CMS (app.pagescms.org) — it defines the editing screens.
-# Generated to keep the two languages identical; edit by hand only if you
-# change the same thing in BOTH 'Website text' screens.
-#
-# Screens:
-#   Job postings — Lithuanian   -> jobs.lt.json
-#   Job postings — English      -> jobs.en.json
-#   Website text — Lithuanian   -> content.lt.json
-#   Website text — English      -> content.en.json
-#   Site settings               -> site.json (shared by both languages)
+# Editing screens for Pages CMS (app.pagescms.org).
+# Field names must match the keys in content.lt.json and site.json.
 
 content:
-- name: jobs_lt
-  label: Job postings — Lithuanian
-  type: file
-  path: jobs.lt.json
-  format: json
-  list: true
-  fields:
-  - name: title
-    label: Job title
-    type: string
-    required: true
-    description: The role as a candidate would recognise it.
-  - name: team
-    label: Company
-    type: string
-    required: true
-    description: Small grey line under the title. Keep clients anonymous unless they agreed — e.g. "Gamybos
-      įmonių grupė · 400 darbuotojų".
-  - name: category
-    label: Category
-    type: select
-    required: true
-    default: Operacijos
-    description: Decides which filter button this role appears under.
-    options:
-      values:
-      - Finansai
-      - Operacijos
-      - Pardavimai
-      - Personalas
-      - IT
-      - Rinkodara
-      - Inžinerija
-      - Logistika
-      - Klientų aptarnavimas
-      - Teisė
-      - Vadovavimas
-  - name: location
-    label: Work location
-    type: select
-    required: true
-    default: Vietoje
-    options:
-      values:
-      - Vietoje
-      - Hibridinis
-      - Nuotolinis
-  - name: type
-    label: Contract type
-    type: select
-    required: true
-    default: Visa darbo diena
-    options:
-      values:
-      - Visa darbo diena
-      - Ne visa darbo diena
-      - Pagal sutartį
-      - Terminuota
-      - Praktika
-  - name: salary
-    label: Salary
-    type: string
-    required: true
-    description: Shown exactly as typed. e.g. "3 200–3 800 € bruto/mėn." or "2 800–3 400 € + premijos".
-  - name: experience
-    label: Experience needed
-    type: string
-    description: Optional. e.g. "5+ metų patirtis".
-  - name: level
-    label: Seniority
-    type: string
-    description: Optional. e.g. "Vyresnysis specialistas", "Vidutinio lygio".
-  - name: link
-    label: Apply link
-    type: string
-    default: '#contact'
-    description: 'Leave as #contact to send applicants to the contact form, or paste a full web address.'
-- name: jobs_en
-  label: Job postings — English
-  type: file
-  path: jobs.en.json
-  format: json
-  list: true
-  fields:
-  - name: title
-    label: Job title
-    type: string
-    required: true
-    description: The role as a candidate would recognise it.
-  - name: team
-    label: Company
-    type: string
-    required: true
-    description: Small grey line under the title. Keep clients anonymous unless they agreed — e.g. "Manufacturing
-      group · 400 employees".
-  - name: category
-    label: Category
-    type: select
-    required: true
-    default: Operations
-    description: Decides which filter button this role appears under.
-    options:
-      values:
-      - Finance
-      - Operations
-      - Sales
-      - HR
-      - IT
-      - Marketing
-      - Engineering
-      - Logistics
-      - Customer Service
-      - Legal
-      - Management
-  - name: location
-    label: Work location
-    type: select
-    required: true
-    default: On-site
-    options:
-      values:
-      - On-site
-      - Hybrid
-      - Remote
-  - name: type
-    label: Contract type
-    type: select
-    required: true
-    default: Full-time
-    options:
-      values:
-      - Full-time
-      - Part-time
-      - Contract
-      - Temporary
-      - Internship
-  - name: salary
-    label: Salary
-    type: string
-    required: true
-    description: Shown exactly as typed. e.g. "€3,200–3,800 gross/mo" or "€2,800–3,400 + bonus".
-  - name: experience
-    label: Experience needed
-    type: string
-    description: Optional. e.g. "5+ years".
-  - name: level
-    label: Seniority
-    type: string
-    description: Optional. e.g. "Senior", "Mid-level".
-  - name: link
-    label: Apply link
-    type: string
-    default: '#contact'
-    description: 'Leave as #contact to send applicants to the contact form, or paste a full web address.'
-- name: text_lt
-  label: Website text — Lithuanian
+- name: content_lt
+  label: Website text
   type: file
   path: content.lt.json
   format: json
   fields:
   - name: meta
-    label: Browser tab & Google listing
+    label: "Google listing (titles and descriptions)"
     type: object
     fields:
     - name: title
-      label: Homepage title
+      label: "Title"
+      description: "Shown as the blue link in Google. Keep it under about 60 characters."
       type: string
       required: true
-      description: Browser tab, and the blue headline in Google results.
     - name: description
-      label: Homepage search description
-      type: text
-      required: true
-      description: Grey summary under your link in Google. Aim for 150-160 characters.
-    - name: roles_title
-      label: Roles page title
-      type: string
-      required: true
-    - name: roles_description
-      label: Roles page search description
-      type: text
-      required: true
-    - name: candidates_title
-      label: Candidates page title
-      type: string
-      required: true
-    - name: candidates_description
-      label: Candidates page search description
+      label: "Description"
+      description: "Shown under the link in Google. Keep it under about 155 characters."
       type: text
       required: true
     - name: thanks_title
-      label: Thank-you page title
+      label: "Thanks title"
       type: string
       required: true
     - name: thanks_description
-      label: Thank-you page description
+      label: "Thanks description"
+      type: text
+      required: true
+    - name: test_title
+      label: "Test title"
+      type: string
+      required: true
+    - name: test_description
+      label: "Test description"
+      type: text
+      required: true
+    - name: privacy_title
+      label: "Privacy title"
+      type: string
+      required: true
+    - name: privacy_description
+      label: "Privacy description"
       type: text
       required: true
   - name: brand
-    label: Agency name
+    label: "Agency name"
     type: object
     fields:
-    - name: name_start
-      label: Name — first part
+    - name: name
+      label: "Name"
       type: string
       required: true
-      description: Shown in black in the logo. The lowercase is intentional.
-    - name: name_end
-      label: Name — second part
-      type: string
-      required: true
-      description: Shown in blue straight after the first part. Currently a full stop, which is why the
-        logo reads "oleriz" with a blue dot.
   - name: nav
-    label: Menu
+    label: "Menu"
     type: object
     fields:
-    - name: employers
-      label: 'Menu: employers'
+    - name: ads
+      label: "Section: Facebook ads"
+      type: string
+      required: true
+    - name: websites
+      label: "Section: websites"
+      type: string
+      required: true
+    - name: test
+      label: "Website test (lead magnet)"
       type: string
       required: true
     - name: process
-      label: 'Menu: how we work'
-      type: string
-      required: true
-    - name: candidates
-      label: 'Menu: for candidates'
-      type: string
-      required: true
-    - name: roles
-      label: 'Menu: open roles'
-      type: string
-      required: true
-    - name: cta
-      label: Menu button
-      type: string
-      required: true
-    - name: menu_label
-      label: Mobile menu button label
-      type: string
-      required: true
-      description: Not shown on screen — read aloud by screen readers.
-  - name: hero
-    label: Top of the homepage
-    type: object
-    fields:
-    - name: status
-      label: Availability pill
-      type: text
-      description: The small pill above the headline, e.g. "Currently taking on new clients". Leave it
-        empty to hide the pill entirely.
-    - name: heading
-      label: Headline
-      type: text
-      required: true
-    - name: heading_accent
-      label: Headline — blue ending
-      type: text
-      required: true
-      description: The last few words, shown in blue.
-    - name: intro
-      label: Intro paragraph
-      type: text
-      required: true
-    - name: cta_primary
-      label: Main button
-      type: string
-      required: true
-    - name: cta_secondary
-      label: Second button
-      type: string
-      required: true
-    - name: stats
-      label: Headline numbers
-      type: object
-      list: true
-      description: PLEASE READ — these came with the design and are NOT real figures for your agency.
-        Replace them with numbers you can stand behind, or delete all three.
-      fields:
-      - name: value
-        label: Number
-        type: string
-        required: true
-      - name: label
-        label: What it means
-        type: string
-        required: true
-    - name: card
-      label: Sample job card
-      type: object
-      description: The decorative card at the top right. Illustration only — not a real posting, and it
-        does not appear in Open roles.
-      fields:
-      - name: title
-        label: Job title
-        type: string
-        required: true
-      - name: badge
-        label: Corner label
-        type: string
-        required: true
-      - name: firm
-        label: Company line
-        type: string
-        required: true
-      - name: tags
-        label: Tags
-        type: string
-        list: true
-      - name: salary
-        label: Salary
-        type: string
-        required: true
-      - name: salary_note
-        label: Salary note
-        type: string
-        required: true
-      - name: cta
-        label: Link text
-        type: string
-        required: true
-  - name: promises
-    label: 'Section: employers / candidates'
-    type: object
-    fields:
-    - name: eyebrow
-      label: Small label above the heading
-      type: string
-      required: true
-      description: The short uppercase line shown in blue above the section heading.
-    - name: heading
-      label: Section heading
-      type: string
-      required: true
-    - name: intro
-      label: Section intro
-      type: text
-      required: true
-    - name: employers
-      label: Employers column
-      type: object
-      fields:
-      - name: heading
-        label: Column heading
-        type: string
-        required: true
-      - name: intro
-        label: Opening line
-        type: text
-        required: true
-      - name: points
-        label: Bullet points
-        type: string
-        list: true
-      - name: cta
-        label: Button text
-        type: string
-        required: true
-    - name: candidates
-      label: Candidates column
-      type: object
-      fields:
-      - name: heading
-        label: Column heading
-        type: string
-        required: true
-      - name: intro
-        label: Opening line
-        type: text
-        required: true
-      - name: points
-        label: Bullet points
-        type: string
-        list: true
-      - name: cta
-        label: Button text
-        type: string
-        required: true
-  - name: process
-    label: 'Section: how we work'
-    type: object
-    fields:
-    - name: eyebrow
-      label: Small label above the heading
-      type: string
-      required: true
-      description: The short uppercase line shown in blue above the section heading.
-    - name: heading
-      label: Section heading
-      type: string
-      required: true
-    - name: intro
-      label: Section intro
-      type: text
-      required: true
-    - name: steps
-      label: Steps
-      type: object
-      list: true
-      description: Shown side by side. Four fits the layout best.
-      fields:
-      - name: heading
-        label: Step name
-        type: string
-        required: true
-      - name: body
-        label: Step description
-        type: text
-        required: true
-  - name: candidates_page
-    label: 'Page: for candidates'
-    type: object
-    description: The separate page explaining how hiring works from a candidate's side.
-    fields:
-    - name: eyebrow
-      label: Small label above the heading
-      type: string
-      required: true
-    - name: heading
-      label: Page heading
-      type: text
-      required: true
-    - name: intro
-      label: Opening paragraph
-      type: text
-      required: true
-    - name: steps_heading
-      label: Journey section heading
-      type: string
-      required: true
-    - name: steps_intro
-      label: Journey section intro
-      type: text
-      required: true
-    - name: steps
-      label: The steps
-      type: object
-      list: true
-      description: Shown as a numbered list joined by a line. Add or remove freely — the numbers renumber
-        themselves.
-      fields:
-      - name: heading
-        label: Step name
-        type: string
-        required: true
-      - name: body
-        label: What happens
-        type: text
-        required: true
-    - name: promises_heading
-      label: Commitments heading
-      type: string
-      required: true
-    - name: promises
-      label: Commitments
-      type: string
-      list: true
-      description: The ticked list of what you promise candidates.
-    - name: faq_heading
-      label: Questions heading
+      label: "Section: how we work"
       type: string
       required: true
     - name: faq
-      label: Questions
-      type: object
-      list: true
-      fields:
-      - name: question
-        label: Question
-        type: string
-        required: true
-      - name: answer
-        label: Answer
-        type: text
-        required: true
-  - name: roles
-    label: 'Section: open roles'
-    type: object
-    description: Wording only. The roles themselves live under "Job postings".
-    fields:
-    - name: eyebrow
-      label: Small label above the heading
-      type: string
-      required: true
-      description: The short uppercase line shown in blue above the homepage roles heading.
-    - name: heading
-      label: Homepage section heading
-      type: string
-      required: true
-    - name: intro
-      label: Homepage section intro
-      type: text
-      required: true
-    - name: show_all
-      label: Show-all-roles button
-      type: string
-      required: true
-      description: The button under the homepage list that opens the full roles page.
-    - name: page_eyebrow
-      label: Roles page — small label above the heading
-      type: string
-      required: true
-      description: The short uppercase line shown in blue above the roles page heading.
-    - name: page_heading
-      label: Roles page heading
-      type: string
-      required: true
-    - name: page_intro
-      label: Roles page intro
-      type: text
-      required: true
-    - name: filter_all
-      label: 'Filter button: everything'
-      type: string
-      required: true
-      description: The first filter button on the roles page, e.g. "All".
-    - name: filter_label
-      label: Filter group label
-      type: string
-      required: true
-      description: Not shown on screen — read aloud by screen readers.
-    - name: apply_label
-      label: Apply button
-      type: string
-      required: true
-    - name: empty_message
-      label: Message when nothing matches
-      type: text
-      required: true
-    - name: error_message
-      label: Message if the list fails to load
-      type: text
-      required: true
-    - name: note_before
-      label: Closing note — before the link
-      type: string
-      required: true
-    - name: note_link
-      label: Closing note — link text
-      type: string
-      required: true
-    - name: note_after
-      label: Closing note — after the link
-      type: string
-      required: true
-  - name: testimonials
-    label: 'Section: client quotes'
-    type: object
-    fields:
-    - name: eyebrow
-      label: Small label above the heading
-      type: string
-      required: true
-      description: The short uppercase line shown in blue above the section heading.
-    - name: heading
-      label: Section heading
-      type: string
-      required: true
-    - name: items
-      label: Quotes
-      type: object
-      list: true
-      description: PLEASE READ — the quotes here came with the design and are NOT from real clients. Replace
-        them with real ones (with permission) or delete both.
-      fields:
-      - name: quote
-        label: What they said
-        type: text
-        required: true
-      - name: author
-        label: Their job title
-        type: string
-        required: true
-      - name: company
-        label: Their company
-        type: string
-        required: true
-  - name: faq
-    label: 'Section: questions'
-    type: object
-    fields:
-    - name: eyebrow
-      label: Small label above the heading
-      type: string
-      required: true
-      description: The short uppercase line shown in blue above the section heading.
-    - name: heading
-      label: Section heading
-      type: string
-      required: true
-    - name: items
-      label: Questions
-      type: object
-      list: true
-      fields:
-      - name: question
-        label: Question
-        type: string
-        required: true
-      - name: answer
-        label: Answer
-        type: text
-        required: true
-  - name: contact
-    label: 'Section: contact'
-    type: object
-    description: Your email, phone and address are shared by both languages — they live under Site settings.
-    fields:
-    - name: eyebrow
-      label: Small label above the heading
-      type: string
-      required: true
-      description: The short uppercase line shown in blue above the section heading.
-    - name: heading
-      label: Section heading
-      type: string
-      required: true
-    - name: intro
-      label: Section intro
-      type: text
-      required: true
-    - name: submit_label
-      label: Send button
-      type: string
-      required: true
-    - name: form_note
-      label: Note under the form
-      type: text
-      required: true
-    - name: form_subject
-      label: Subject line of enquiry emails
-      type: string
-      required: true
-      description: What you see in your inbox when someone writes from this version of the site.
-    - name: fallback_note
-      label: Text shown while the form is switched off
-      type: text
-      required: true
-    - name: fallback_cta
-      label: Button shown while the form is switched off
-      type: string
-      required: true
-    - name: labels
-      label: Form field labels
-      type: object
-      fields:
-      - name: name
-        label: Name field
-        type: string
-        required: true
-      - name: email
-        label: Email field
-        type: string
-        required: true
-      - name: phone
-        label: Phone label beside your number
-        type: string
-        required: true
-        description: Used in the contact details on the left, not on the form.
-      - name: office
-        label: Office label
-        type: string
-        required: true
-      - name: phone_field
-        label: Phone field on the form
-        type: string
-        required: true
-      - name: phone_optional
-        label: Optional marker
-        type: string
-        required: true
-        description: The small grey word after the phone label, e.g. "optional".
-      - name: type
-        label: Employer-or-candidate field
-        type: string
-        required: true
-      - name: type_employer
-        label: 'Option: employer'
-        type: string
-        required: true
-      - name: type_candidate
-        label: 'Option: candidate'
-        type: string
-        required: true
-        description: Choosing this option is what reveals the CV block, so the two must match.
-      - name: message
-        label: Message field
-        type: string
-        required: true
-      - name: message_placeholder
-        label: Message example text
-        type: text
-        required: true
-      - name: cv
-        label: CV field label
-        type: string
-        required: true
-      - name: cv_hint
-        label: CV hint text
-        type: text
-        required: true
-        description: Shown under the file picker. PDF and Word are accepted, up to 10 MB in total.
-  - name: footer
-    label: Footer
-    type: object
-    fields:
-    - name: copyright
-      label: Copyright line
-      type: string
-      required: true
-    - name: links
-      label: Footer links
-      type: object
-      fields:
-      - name: employers
-        label: 'Link: employers'
-        type: string
-        required: true
-      - name: roles
-        label: 'Link: open roles'
-        type: string
-        required: true
-      - name: candidates
-        label: 'Link: for candidates'
-        type: string
-        required: true
-      - name: contact
-        label: 'Link: contact'
-        type: string
-        required: true
-  - name: thanks
-    label: Thank-you page
-    type: object
-    description: Shown after someone sends the contact form.
-    fields:
-    - name: heading
-      label: Heading
-      type: string
-      required: true
-    - name: body
-      label: Message
-      type: text
-      required: true
-    - name: cta
-      label: Button back to the site
-      type: string
-      required: true
-- name: text_en
-  label: Website text — English
-  type: file
-  path: content.en.json
-  format: json
-  fields:
-  - name: meta
-    label: Browser tab & Google listing
-    type: object
-    fields:
-    - name: title
-      label: Homepage title
-      type: string
-      required: true
-      description: Browser tab, and the blue headline in Google results.
-    - name: description
-      label: Homepage search description
-      type: text
-      required: true
-      description: Grey summary under your link in Google. Aim for 150-160 characters.
-    - name: roles_title
-      label: Roles page title
-      type: string
-      required: true
-    - name: roles_description
-      label: Roles page search description
-      type: text
-      required: true
-    - name: candidates_title
-      label: Candidates page title
-      type: string
-      required: true
-    - name: candidates_description
-      label: Candidates page search description
-      type: text
-      required: true
-    - name: thanks_title
-      label: Thank-you page title
-      type: string
-      required: true
-    - name: thanks_description
-      label: Thank-you page description
-      type: text
-      required: true
-  - name: brand
-    label: Agency name
-    type: object
-    fields:
-    - name: name_start
-      label: Name — first part
-      type: string
-      required: true
-      description: Shown in black in the logo. The lowercase is intentional.
-    - name: name_end
-      label: Name — second part
-      type: string
-      required: true
-      description: Shown in blue straight after the first part. Currently a full stop, which is why the
-        logo reads "oleriz" with a blue dot.
-  - name: nav
-    label: Menu
-    type: object
-    fields:
-    - name: employers
-      label: 'Menu: employers'
-      type: string
-      required: true
-    - name: process
-      label: 'Menu: how we work'
-      type: string
-      required: true
-    - name: candidates
-      label: 'Menu: for candidates'
-      type: string
-      required: true
-    - name: roles
-      label: 'Menu: open roles'
+      label: "Section: questions"
       type: string
       required: true
     - name: cta
-      label: Menu button
+      label: "Button"
       type: string
       required: true
     - name: menu_label
-      label: Mobile menu button label
+      label: "Menu label"
       type: string
       required: true
-      description: Not shown on screen — read aloud by screen readers.
+    - name: skip
+      label: "Skip"
+      type: string
+      required: true
   - name: hero
-    label: Top of the homepage
+    label: "Top of the homepage"
     type: object
     fields:
-    - name: status
-      label: Availability pill
-      type: text
-      description: The small pill above the headline, e.g. "Currently taking on new clients". Leave it
-        empty to hide the pill entirely.
     - name: heading
-      label: Headline
-      type: text
-      required: true
-    - name: heading_accent
-      label: Headline — blue ending
-      type: text
-      required: true
-      description: The last few words, shown in blue.
-    - name: intro
-      label: Intro paragraph
-      type: text
-      required: true
-    - name: cta_primary
-      label: Main button
-      type: string
-      required: true
-    - name: cta_secondary
-      label: Second button
-      type: string
-      required: true
-    - name: stats
-      label: Headline numbers
-      type: object
-      list: true
-      description: PLEASE READ — these came with the design and are NOT real figures for your agency.
-        Replace them with numbers you can stand behind, or delete all three.
-      fields:
-      - name: value
-        label: Number
-        type: string
-        required: true
-      - name: label
-        label: What it means
-        type: string
-        required: true
-    - name: card
-      label: Sample job card
-      type: object
-      description: The decorative card at the top right. Illustration only — not a real posting, and it
-        does not appear in Open roles.
-      fields:
-      - name: title
-        label: Job title
-        type: string
-        required: true
-      - name: badge
-        label: Corner label
-        type: string
-        required: true
-      - name: firm
-        label: Company line
-        type: string
-        required: true
-      - name: tags
-        label: Tags
-        type: string
-        list: true
-      - name: salary
-        label: Salary
-        type: string
-        required: true
-      - name: salary_note
-        label: Salary note
-        type: string
-        required: true
-      - name: cta
-        label: Link text
-        type: string
-        required: true
-  - name: promises
-    label: 'Section: employers / candidates'
-    type: object
-    fields:
-    - name: eyebrow
-      label: Small label above the heading
-      type: string
-      required: true
-      description: The short uppercase line shown in blue above the section heading.
-    - name: heading
-      label: Section heading
+      label: "Heading"
       type: string
       required: true
     - name: intro
-      label: Section intro
-      type: text
-      required: true
-    - name: employers
-      label: Employers column
-      type: object
-      fields:
-      - name: heading
-        label: Column heading
-        type: string
-        required: true
-      - name: intro
-        label: Opening line
-        type: text
-        required: true
-      - name: points
-        label: Bullet points
-        type: string
-        list: true
-      - name: cta
-        label: Button text
-        type: string
-        required: true
-    - name: candidates
-      label: Candidates column
-      type: object
-      fields:
-      - name: heading
-        label: Column heading
-        type: string
-        required: true
-      - name: intro
-        label: Opening line
-        type: text
-        required: true
-      - name: points
-        label: Bullet points
-        type: string
-        list: true
-      - name: cta
-        label: Button text
-        type: string
-        required: true
-  - name: process
-    label: 'Section: how we work'
-    type: object
-    fields:
-    - name: eyebrow
-      label: Small label above the heading
-      type: string
-      required: true
-      description: The short uppercase line shown in blue above the section heading.
-    - name: heading
-      label: Section heading
-      type: string
-      required: true
-    - name: intro
-      label: Section intro
-      type: text
-      required: true
-    - name: steps
-      label: Steps
-      type: object
-      list: true
-      description: Shown side by side. Four fits the layout best.
-      fields:
-      - name: heading
-        label: Step name
-        type: string
-        required: true
-      - name: body
-        label: Step description
-        type: text
-        required: true
-  - name: candidates_page
-    label: 'Page: for candidates'
-    type: object
-    description: The separate page explaining how hiring works from a candidate's side.
-    fields:
-    - name: eyebrow
-      label: Small label above the heading
-      type: string
-      required: true
-    - name: heading
-      label: Page heading
-      type: text
-      required: true
-    - name: intro
-      label: Opening paragraph
-      type: text
-      required: true
-    - name: steps_heading
-      label: Journey section heading
-      type: string
-      required: true
-    - name: steps_intro
-      label: Journey section intro
-      type: text
-      required: true
-    - name: steps
-      label: The steps
-      type: object
-      list: true
-      description: Shown as a numbered list joined by a line. Add or remove freely — the numbers renumber
-        themselves.
-      fields:
-      - name: heading
-        label: Step name
-        type: string
-        required: true
-      - name: body
-        label: What happens
-        type: text
-        required: true
-    - name: promises_heading
-      label: Commitments heading
-      type: string
-      required: true
-    - name: promises
-      label: Commitments
-      type: string
-      list: true
-      description: The ticked list of what you promise candidates.
-    - name: faq_heading
-      label: Questions heading
-      type: string
-      required: true
-    - name: faq
-      label: Questions
-      type: object
-      list: true
-      fields:
-      - name: question
-        label: Question
-        type: string
-        required: true
-      - name: answer
-        label: Answer
-        type: text
-        required: true
-  - name: roles
-    label: 'Section: open roles'
-    type: object
-    description: Wording only. The roles themselves live under "Job postings".
-    fields:
-    - name: eyebrow
-      label: Small label above the heading
-      type: string
-      required: true
-      description: The short uppercase line shown in blue above the homepage roles heading.
-    - name: heading
-      label: Homepage section heading
-      type: string
-      required: true
-    - name: intro
-      label: Homepage section intro
-      type: text
-      required: true
-    - name: show_all
-      label: Show-all-roles button
-      type: string
-      required: true
-      description: The button under the homepage list that opens the full roles page.
-    - name: page_eyebrow
-      label: Roles page — small label above the heading
-      type: string
-      required: true
-      description: The short uppercase line shown in blue above the roles page heading.
-    - name: page_heading
-      label: Roles page heading
-      type: string
-      required: true
-    - name: page_intro
-      label: Roles page intro
-      type: text
-      required: true
-    - name: filter_all
-      label: 'Filter button: everything'
-      type: string
-      required: true
-      description: The first filter button on the roles page, e.g. "All".
-    - name: filter_label
-      label: Filter group label
-      type: string
-      required: true
-      description: Not shown on screen — read aloud by screen readers.
-    - name: apply_label
-      label: Apply button
-      type: string
-      required: true
-    - name: empty_message
-      label: Message when nothing matches
-      type: text
-      required: true
-    - name: error_message
-      label: Message if the list fails to load
-      type: text
-      required: true
-    - name: note_before
-      label: Closing note — before the link
-      type: string
-      required: true
-    - name: note_link
-      label: Closing note — link text
-      type: string
-      required: true
-    - name: note_after
-      label: Closing note — after the link
-      type: string
-      required: true
-  - name: testimonials
-    label: 'Section: client quotes'
-    type: object
-    fields:
-    - name: eyebrow
-      label: Small label above the heading
-      type: string
-      required: true
-      description: The short uppercase line shown in blue above the section heading.
-    - name: heading
-      label: Section heading
-      type: string
-      required: true
-    - name: items
-      label: Quotes
-      type: object
-      list: true
-      description: PLEASE READ — the quotes here came with the design and are NOT from real clients. Replace
-        them with real ones (with permission) or delete both.
-      fields:
-      - name: quote
-        label: What they said
-        type: text
-        required: true
-      - name: author
-        label: Their job title
-        type: string
-        required: true
-      - name: company
-        label: Their company
-        type: string
-        required: true
-  - name: faq
-    label: 'Section: questions'
-    type: object
-    fields:
-    - name: eyebrow
-      label: Small label above the heading
-      type: string
-      required: true
-      description: The short uppercase line shown in blue above the section heading.
-    - name: heading
-      label: Section heading
-      type: string
-      required: true
-    - name: items
-      label: Questions
-      type: object
-      list: true
-      fields:
-      - name: question
-        label: Question
-        type: string
-        required: true
-      - name: answer
-        label: Answer
-        type: text
-        required: true
-  - name: contact
-    label: 'Section: contact'
-    type: object
-    description: Your email, phone and address are shared by both languages — they live under Site settings.
-    fields:
-    - name: eyebrow
-      label: Small label above the heading
-      type: string
-      required: true
-      description: The short uppercase line shown in blue above the section heading.
-    - name: heading
-      label: Section heading
-      type: string
-      required: true
-    - name: intro
-      label: Section intro
-      type: text
-      required: true
-    - name: submit_label
-      label: Send button
-      type: string
-      required: true
-    - name: form_note
-      label: Note under the form
-      type: text
-      required: true
-    - name: form_subject
-      label: Subject line of enquiry emails
-      type: string
-      required: true
-      description: What you see in your inbox when someone writes from this version of the site.
-    - name: fallback_note
-      label: Text shown while the form is switched off
-      type: text
-      required: true
-    - name: fallback_cta
-      label: Button shown while the form is switched off
-      type: string
-      required: true
-    - name: labels
-      label: Form field labels
-      type: object
-      fields:
-      - name: name
-        label: Name field
-        type: string
-        required: true
-      - name: email
-        label: Email field
-        type: string
-        required: true
-      - name: phone
-        label: Phone label beside your number
-        type: string
-        required: true
-        description: Used in the contact details on the left, not on the form.
-      - name: office
-        label: Office label
-        type: string
-        required: true
-      - name: phone_field
-        label: Phone field on the form
-        type: string
-        required: true
-      - name: phone_optional
-        label: Optional marker
-        type: string
-        required: true
-        description: The small grey word after the phone label, e.g. "optional".
-      - name: type
-        label: Employer-or-candidate field
-        type: string
-        required: true
-      - name: type_employer
-        label: 'Option: employer'
-        type: string
-        required: true
-      - name: type_candidate
-        label: 'Option: candidate'
-        type: string
-        required: true
-        description: Choosing this option is what reveals the CV block, so the two must match.
-      - name: message
-        label: Message field
-        type: string
-        required: true
-      - name: message_placeholder
-        label: Message example text
-        type: text
-        required: true
-      - name: cv
-        label: CV field label
-        type: string
-        required: true
-      - name: cv_hint
-        label: CV hint text
-        type: text
-        required: true
-        description: Shown under the file picker. PDF and Word are accepted, up to 10 MB in total.
-  - name: footer
-    label: Footer
-    type: object
-    fields:
-    - name: copyright
-      label: Copyright line
-      type: string
-      required: true
-    - name: links
-      label: Footer links
-      type: object
-      fields:
-      - name: employers
-        label: 'Link: employers'
-        type: string
-        required: true
-      - name: roles
-        label: 'Link: open roles'
-        type: string
-        required: true
-      - name: candidates
-        label: 'Link: for candidates'
-        type: string
-        required: true
-      - name: contact
-        label: 'Link: contact'
-        type: string
-        required: true
-  - name: thanks
-    label: Thank-you page
-    type: object
-    description: Shown after someone sends the contact form.
-    fields:
-    - name: heading
-      label: Heading
-      type: string
-      required: true
-    - name: body
-      label: Message
+      label: "Intro"
       type: text
       required: true
     - name: cta
-      label: Button back to the site
+      label: "Button"
+      type: string
+      required: true
+    - name: sponsored
+      label: "Sponsored"
+      type: string
+      required: true
+  - name: examples
+    label: "Example ads"
+    type: object
+    list: true
+    fields:
+    - name: art
+      label: "Picture"
+      type: select
+      required: true
+      options:
+        values: [donut, glasses, kettle, cactus]
+    - name: name
+      label: "Name"
+      type: string
+      required: true
+    - name: text
+      label: "Text"
+      type: text
+      required: true
+    - name: headline
+      label: "Headline"
+      type: string
+      required: true
+    - name: button
+      label: "Button"
+      type: string
+      required: true
+  - name: story
+    label: "Scroll story: ad to website"
+    type: object
+    fields:
+    - name: word_1
+      label: "Word 1: saw"
+      type: string
+      required: true
+    - name: word_2
+      label: "Word 2: clicked"
+      type: string
+      required: true
+    - name: word_3
+      label: "Word 3: wrote"
+      type: string
+      required: true
+    - name: site_heading
+      label: "Site heading"
+      type: string
+      required: true
+    - name: site_text
+      label: "Site text"
+      type: text
+      required: true
+    - name: site_button
+      label: "Site button"
+      type: string
+      required: true
+    - name: toast_title
+      label: "Toast title"
+      type: string
+      required: true
+    - name: toast_text
+      label: "Toast text"
+      type: string
+      required: true
+  - name: ads
+    label: "Section: Facebook ads"
+    type: object
+    fields:
+    - name: heading
+      label: "Heading"
+      type: string
+      required: true
+    - name: intro
+      label: "Intro"
+      type: text
+      required: true
+    - name: items
+      label: "Items"
+      type: object
+      list: true
+      fields:
+      - name: name
+        label: "Name"
+        type: string
+        required: true
+      - name: body
+        label: "Body"
+        type: text
+        required: true
+    - name: test_headlines
+      label: "Three test headlines (keep exactly 3)"
+      type: string
+      list: true
+  - name: websites
+    label: "Section: websites"
+    type: object
+    fields:
+    - name: heading
+      label: "Heading"
+      type: string
+      required: true
+    - name: intro
+      label: "Intro"
+      type: text
+      required: true
+    - name: items
+      label: "Items"
+      type: object
+      list: true
+      fields:
+      - name: name
+        label: "Name"
+        type: string
+        required: true
+      - name: body
+        label: "Body"
+        type: text
+        required: true
+  - name: try
+    label: "Section: try your own name"
+    type: object
+    fields:
+    - name: heading
+      label: "Heading"
+      type: string
+      required: true
+    - name: label
+      label: "Label"
+      type: string
+      required: true
+    - name: placeholder
+      label: "Placeholder"
+      type: string
+      required: true
+    - name: note
+      label: "Note"
+      type: text
+      required: true
+  - name: test
+    label: "Website test (lead magnet)"
+    type: object
+    fields:
+    - name: heading
+      label: "Heading"
+      type: string
+      required: true
+    - name: intro
+      label: "Intro"
+      type: text
+      required: true
+    - name: yes
+      label: "Yes"
+      type: string
+      required: true
+    - name: no
+      label: "No"
+      type: string
+      required: true
+    - name: unsure
+      label: "Unsure"
+      type: string
+      required: true
+    - name: back
+      label: "Back"
+      type: string
+      required: true
+    - name: restart
+      label: "Restart"
+      type: string
+      required: true
+    - name: result_low
+      label: "Result, 0 to 3 points"
+      type: text
+      required: true
+    - name: result_mid
+      label: "Result, 4 to 6 points"
+      type: text
+      required: true
+    - name: result_high
+      label: "Result, 7 or 8 points"
+      type: text
+      required: true
+    - name: fixes_heading
+      label: "Fixes heading"
+      type: string
+      required: true
+    - name: gate_heading
+      label: "Gate heading"
+      type: string
+      required: true
+    - name: gate_text
+      label: "Gate text"
+      type: text
+      required: true
+    - name: email_label
+      label: "Email label"
+      type: string
+      required: true
+    - name: gate_button
+      label: "Gate button"
+      type: string
+      required: true
+    - name: gate_note
+      label: "Gate note"
+      type: string
+      required: true
+    - name: marketing_label
+      label: "Marketing label"
+      type: text
+      required: true
+    - name: error
+      label: "Error"
+      type: string
+      required: true
+    - name: cta
+      label: "Button"
+      type: string
+      required: true
+    - name: contact_message
+      label: "Pre-filled contact message"
+      description: "Keep {score} exactly as it is. It becomes the number of points."
+      type: text
+      required: true
+    - name: questions
+      label: "Questions"
+      description: "Keep 8 questions. Word each one so that “Taip” is the good answer."
+      type: object
+      list: true
+      fields:
+      - name: question
+        label: "Question"
+        type: string
+        required: true
+      - name: fix_title
+        label: "Advice: title"
+        type: string
+        required: true
+      - name: fix
+        label: "Advice: text"
+        type: text
+        required: true
+  - name: process
+    label: "Section: how we work"
+    type: object
+    fields:
+    - name: heading
+      label: "Heading"
+      type: string
+      required: true
+    - name: steps
+      label: "Steps"
+      type: object
+      list: true
+      fields:
+      - name: heading
+        label: "Heading"
+        type: string
+        required: true
+      - name: body
+        label: "Body"
+        type: text
+        required: true
+  - name: faq
+    label: "Section: questions"
+    type: object
+    fields:
+    - name: heading
+      label: "Heading"
+      type: string
+      required: true
+    - name: items
+      label: "Items"
+      type: object
+      list: true
+      fields:
+      - name: question
+        label: "Question"
+        type: string
+        required: true
+      - name: answer
+        label: "Answer"
+        type: text
+        required: true
+  - name: contact
+    label: "Section: contact"
+    type: object
+    fields:
+    - name: heading
+      label: "Heading"
+      type: string
+      required: true
+    - name: intro
+      label: "Intro"
+      type: text
+      required: true
+    - name: submit_label
+      label: "Submit label"
+      type: string
+      required: true
+    - name: form_note
+      label: "Form note"
+      type: string
+      required: true
+    - name: form_subject
+      label: "Form subject"
+      type: string
+      required: true
+    - name: labels
+      label: "Labels"
+      type: object
+      fields:
+      - name: name
+        label: "Name"
+        type: string
+        required: true
+      - name: email
+        label: "Email"
+        type: string
+        required: true
+      - name: phone
+        label: "Phone"
+        type: string
+        required: true
+      - name: optional
+        label: "Optional"
+        type: string
+        required: true
+      - name: office
+        label: "Office"
+        type: string
+        required: true
+      - name: type
+        label: "Type"
+        type: string
+        required: true
+      - name: message
+        label: "Message"
+        type: string
+        required: true
+      - name: message_placeholder
+        label: "Message placeholder"
+        type: text
+        required: true
+    - name: type_options
+      label: "Choices for “Ko reikia?”"
+      type: string
+      list: true
+    - name: privacy_link
+      label: "Privacy link"
+      type: string
+      required: true
+  - name: privacy
+    label: "Privacy policy"
+    type: object
+    fields:
+    - name: heading
+      label: "Heading"
+      type: string
+      required: true
+    - name: updated
+      label: "Updated"
+      description: "Change the date whenever you change the policy."
+      type: string
+      required: true
+    - name: controller_heading
+      label: "Controller heading"
+      type: string
+      required: true
+    - name: company_code_label
+      label: "Company code label"
+      type: string
+      required: true
+    - name: address_label
+      label: "Address label"
+      type: string
+      required: true
+    - name: controller_contact
+      label: "Controller contact"
+      type: string
+      required: true
+    - name: sections
+      label: "Sections"
+      type: object
+      list: true
+      fields:
+      - name: heading
+        label: "Heading"
+        type: string
+        required: true
+      - name: paragraphs
+        label: "Paragraphs"
+        type: text
+        list: true
+    - name: cookies_heading
+      label: "Cookies heading"
+      type: string
+      required: true
+    - name: cookies_none
+      label: "Cookies none"
+      type: text
+      required: true
+    - name: cookies_used
+      label: "Cookies used"
+      type: text
+      required: true
+    - name: cookies_meta
+      label: "Cookies meta"
+      type: text
+      required: true
+    - name: cookies_google
+      label: "Cookies google"
+      type: text
+      required: true
+  - name: consent
+    label: "Cookie banner"
+    type: object
+    fields:
+    - name: text
+      label: "Text"
+      type: text
+      required: true
+    - name: accept
+      label: "Accept"
+      type: string
+      required: true
+    - name: decline
+      label: "Decline"
+      type: string
+      required: true
+    - name: settings
+      label: "Settings"
+      type: string
+      required: true
+  - name: footer
+    label: "Footer"
+    type: object
+    fields:
+    - name: copyright
+      label: "Copyright"
+      type: string
+      required: true
+    - name: privacy
+      label: "Privacy policy"
+      type: string
+      required: true
+    - name: test
+      label: "Website test (lead magnet)"
+      type: string
+      required: true
+  - name: thanks
+    label: "Thank-you page"
+    type: object
+    fields:
+    - name: heading
+      label: "Heading"
+      type: string
+      required: true
+    - name: body
+      label: "Body"
+      type: text
+      required: true
+    - name: cta
+      label: "Button"
       type: string
       required: true
 - name: settings
@@ -1356,30 +580,47 @@ content:
   path: site.json
   format: json
   fields:
-  - name: url
-    label: Site address
-    type: string
-    required: true
-    description: Full address of the live site, ending in a slash. Only change this if you move to a different
-      domain.
   - name: email
-    label: Your email address
+    label: "Email"
     type: string
     required: true
-    description: Shown on both language versions, and the address the contact form delivers to. Changing
-      it moves where enquiries go, and the new address has to be confirmed once by email before the form
-      works again.
+    description: "Shown on the site. Messages from both forms go here. After changing it, accept the confirmation email from FormSubmit."
   - name: phone
-    label: Your phone number
+    label: "Phone number"
     type: string
     required: true
-    description: How it is displayed, spaces and all.
+    description: "As shown on the site, with spaces."
   - name: phone_link
-    label: Phone number for dialling
+    label: "Phone number for dialling"
     type: string
     required: true
-    description: Same number with no spaces, starting +370, so tapping it on a phone dials correctly.
-  - name: office
-    label: Office address
+    description: "The same number without spaces, starting with +370."
+  - name: company_name
+    label: "Legal name"
     type: string
-    description: Leave empty if you do not have one and the line is hidden from the contact section.
+    description: "For example MB Oleriz, or your name and activity certificate number. Shown in the privacy policy and footer."
+  - name: company_code
+    label: "Company code"
+    type: string
+    description: "Įmonės kodas. Shown in the privacy policy and footer."
+  - name: office
+    label: "Address"
+    type: string
+    description: "Shown in the contact section and privacy policy."
+  - name: google_verification
+    label: "Google Search Console code"
+    type: string
+    description: "Only the code from the content=\"…\" part of the HTML tag Google gives you."
+  - name: ga_id
+    label: "Google Analytics ID"
+    type: string
+    description: "Starts with G-. Turns on the cookie banner."
+  - name: meta_pixel_id
+    label: "Meta Pixel ID"
+    type: string
+    description: "A long number from Meta Events Manager. Turns on the cookie banner."
+  - name: url
+    label: "Site address"
+    type: string
+    required: true
+    description: "Change only when you connect your own domain. Must end with a slash."

@@ -1,11 +1,21 @@
-<footer>
-  <div class="wrap foot">
-    <div>{{footer.copyright}}</div>
-    <div>
-      <a href="{{paths.home_anchor}}#employers">{{footer.links.employers}}</a>
-      <a href="{{paths.roles}}">{{footer.links.roles}}</a>
-      <a href="{{paths.candidates}}">{{footer.links.candidates}}</a>
-      <a href="{{paths.home_anchor}}#contact">{{footer.links.contact}}</a>
-    </div>
+<footer class="site-footer">
+  <div class="foot">
+    <span>{{footer.copyright}}</span>
+{{#site.company_name}}
+    <span>{{site.company_name}}</span>
+{{/site.company_name}}
+{{#site.company_code}}
+    <span>{{privacy.company_code_label}} {{site.company_code}}</span>
+{{/site.company_code}}
+    <a href="{{paths.test}}">{{footer.test}}</a>
+    <a href="{{paths.privacy}}">{{footer.privacy}}</a>
+    <button type="button" id="consentOpen" hidden>{{consent.settings}}</button>
   </div>
+  <div class="wordmark" aria-hidden="true">{{brand.name}}</div>
 </footer>
+{{> partials/consent.html }}
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/SplitText.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script src="{{paths.site_js}}"></script>

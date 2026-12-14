@@ -1,0 +1,45 @@
+<div class="quiz" data-email="{{site.email}}" data-home="{{paths.home}}" data-message="{{test.contact_message}}" data-low="{{test.result_low}}" data-mid="{{test.result_mid}}" data-high="{{test.result_high}}">
+  <div class="quiz-intro">
+    {{> partials/quiz-heading.html }}
+    <p>{{test.intro}}</p>
+  </div>
+  <!-- Plain checklist. site.js turns it into the test below. -->
+  <ol class="quiz-list">
+{{#test.questions}}
+    <li data-question="{{question}}"><b>{{fix_title}}</b><span>{{fix}}</span></li>
+{{/test.questions}}
+  </ol>
+  <div class="quiz-stage">
+    <div class="q-card">
+      <div class="q-top"><span class="q-count"></span><button class="q-back" type="button">{{test.back}}</button></div>
+      <div class="q-bar"><i></i></div>
+      <p class="q-text" tabindex="-1" aria-live="polite"></p>
+      <div class="q-answers">
+        <button type="button" data-answer="yes">{{test.yes}}</button>
+        <button type="button" data-answer="no">{{test.no}}</button>
+        <button type="button" data-answer="unsure">{{test.unsure}}</button>
+      </div>
+    </div>
+    <div class="q-result" hidden>
+      <p class="q-score" tabindex="-1"></p>
+      <p class="q-verdict"></p>
+      <ul class="q-fixes" aria-label="{{test.fixes_heading}}"></ul>
+      <form hidden>
+        <h3>{{test.gate_heading}}</h3>
+        <p>{{test.gate_text}}</p>
+        <div class="q-email">
+          <label>{{test.email_label}}<input name="email" type="email" required autocomplete="email"></label>
+          <button class="btn" type="submit"><span data-text="{{test.gate_button}}">{{test.gate_button}}</span></button>
+        </div>
+        <input class="honey" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label class="q-check"><input type="checkbox" name="marketing"><span>{{test.marketing_label}}</span></label>
+        <small>{{test.gate_note}} <a href="{{paths.privacy}}">{{contact.privacy_link}}</a></small>
+        <p class="q-error" role="alert" hidden>{{test.error}}</p>
+      </form>
+      <div class="q-next">
+        <a class="btn q-discuss" href="#kontaktai"><span data-text="{{test.cta}}">{{test.cta}}</span></a>
+        <button class="quiz-again" type="button">{{test.restart}}</button>
+      </div>
+    </div>
+  </div>
+</div>

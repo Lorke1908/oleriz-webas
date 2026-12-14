@@ -4,223 +4,180 @@
 {{> partials/head.html }}
 </head>
 <body>
-
+{{> partials/art.html }}
 {{> partials/header.html }}
 
-<!-- ============ HERO ============ -->
+<main id="main">
 <section class="hero">
-  <div class="ridges" aria-hidden="true">
-    <span class="ridge ridge-1"></span>
-    <span class="ridge ridge-2"></span>
-    <span class="ridge ridge-3"></span>
-  </div>
-  <div class="wrap hero-grid">
-    <div>
-{{#hero.status}}
-      <span class="hero-status">{{.}}</span>
-{{/hero.status}}
-      <h1>{{hero.heading}} <em>{{hero.heading_accent}}</em></h1>
+  <div class="hero-text">
+    <h1>{{hero.heading}}</h1>
+    <div class="hero-sub">
       <p>{{hero.intro}}</p>
-      <div class="hero-actions">
-        <a class="btn" href="#contact">{{hero.cta_primary}}</a>
-        <a class="btn ghost" href="{{paths.roles}}">{{hero.cta_secondary}}</a>
-      </div>
-      <div class="hero-meta">
-{{#hero.stats}}
-        <div><strong>{{value}}</strong>{{label}}</div>
-{{/hero.stats}}
-      </div>
+      <a class="btn" href="#kontaktai"><span data-text="{{hero.cta}}">{{hero.cta}}</span></a>
     </div>
+  </div>
+  <!-- A feed of dull posts that keeps stopping on a good ad. site.js repeats the list. -->
+  <div class="feed-view" aria-hidden="true"><div class="feed">
+    <div class="feed-track" id="feedTrack">
+{{#examples}}
+      <div class="dull"><i></i><i></i><u></u></div>
+      <div class="dull short"><i></i><i></i><i></i></div>
+      <div class="ad">
+        <div class="ad-head"><span class="art" data-art="{{art}}"><svg><use href="#art-{{art}}"/></svg></span><span><b>{{name}}</b><small>{{hero.sponsored}}</small></span></div>
+        <p>{{text}}</p>
+        <div class="art ad-art" data-art="{{art}}"><svg><use href="#art-{{art}}"/></svg></div>
+        <div class="ad-foot"><b>{{headline}}</b><span>{{button}}</span></div>
+      </div>
+{{/examples}}
+    </div>
+  </div></div>
+</section>
 
-    <div class="hero-card-stack">
-      <div class="job-card behind behind-2" aria-hidden="true"></div>
-      <div class="job-card behind" aria-hidden="true"></div>
-      <div class="job-card featured">
-        <div class="jc-head">
-          <div class="jc-headings">
-            <div class="jc-title">{{hero.card.title}}</div>
-            <div class="jc-firm">{{hero.card.firm}}</div>
+<!-- One ad opens into the website behind it as the page scrolls. -->
+<section class="story" id="story">
+  <div class="stage">
+    <h2 class="words"><span>{{story.word_1}}</span> <span>{{story.word_2}}</span> <span>{{story.word_3}}</span></h2>
+    <div class="world">
+      <div class="site">
+        <div class="site-scene">
+          <svg class="site-donut" aria-hidden="true"><use href="#art-donut"/></svg>
+          <div class="site-nav-mock" aria-hidden="true"><b>Skylė</b><i></i><i></i><i></i></div>
+          <div class="site-copy">
+            <strong>{{story.site_heading}}</strong>
+            <p>{{story.site_text}}</p>
+            <span class="site-button">{{story.site_button}}</span>
           </div>
-          <span class="jc-badge">{{hero.card.badge}}</span>
-        </div>
-        <div class="jc-tags">
-{{#hero.card.tags}}
-          <span>{{.}}</span>
-{{/hero.card.tags}}
-        </div>
-        <div class="jc-foot">
-          <div class="jc-salary">
-            <strong>{{hero.card.salary}}</strong>
-            <small>{{hero.card.salary_note}}</small>
-          </div>
-          <a class="jc-apply" href="{{paths.roles}}">{{hero.card.cta}}</a>
         </div>
       </div>
+      <div class="chrome chrome-top" aria-hidden="true">
+        <div class="ad-head"><span class="art" data-art="donut"><svg><use href="#art-donut"/></svg></span><span><b>Skylė</b><small>{{hero.sponsored}}</small></span></div>
+        <p>{{story.site_heading}}</p>
+      </div>
+      <div class="chrome chrome-bottom" aria-hidden="true"><div class="ad-foot"><b>24 spurgos į biurą</b><span>Užsisakyti</span></div></div>
     </div>
+    <div class="toast"><span class="toast-dot"></span><div><b>{{story.toast_title}}</b><p>{{story.toast_text}}</p></div></div>
+    <div class="tap" aria-hidden="true"></div>
   </div>
 </section>
 
-<!-- ============ FOR EMPLOYERS / CANDIDATES ============ -->
-<section class="wash" id="employers">
-  <div class="wrap">
-    <div class="section-head">
-      {{#promises.eyebrow}}
-        <span class="eyebrow">{{.}}</span>
-      {{/promises.eyebrow}}
-      <h2>{{promises.heading}}</h2>
-      <p>{{promises.intro}}</p>
-    </div>
-    <div class="split">
-      <div class="split-card">
-        <h3>{{promises.employers.heading}}</h3>
-        <p>{{promises.employers.intro}}</p>
-        <ul>
-{{#promises.employers.points}}
-          <li>{{.}}</li>
-{{/promises.employers.points}}
-        </ul>
-        <a class="btn" href="#contact">{{promises.employers.cta}}</a>
-      </div>
-      <div class="split-card">
-        <h3>{{promises.candidates.heading}}</h3>
-        <p>{{promises.candidates.intro}}</p>
-        <ul>
-{{#promises.candidates.points}}
-          <li>{{.}}</li>
-{{/promises.candidates.points}}
-        </ul>
-        <a class="btn ghost" href="{{paths.roles}}">{{promises.candidates.cta}}</a>
-      </div>
-    </div>
+<div class="panels" id="reklama">
+<section class="panel panel-ads">
+  <div class="panel-text">
+    <h2>{{ads.heading}}</h2>
+    <p class="lead">{{ads.intro}}</p>
+    <dl>
+{{#ads.items}}
+      <div><dt>{{name}}</dt><dd>{{body}}</dd></div>
+{{/ads.items}}
+    </dl>
+  </div>
+  <div class="panel-show test" aria-hidden="true">
+{{#ads.test_headlines}}
+    <div class="variant"><div class="art"><svg><use href="#art-donut"/></svg></div><b>{{.}}</b><span></span></div>
+{{/ads.test_headlines}}
   </div>
 </section>
 
-<!-- ============ PROCESS ============ -->
-<section id="process">
-  <div class="wrap">
-    <div class="section-head">
-      {{#process.eyebrow}}
-        <span class="eyebrow">{{.}}</span>
-      {{/process.eyebrow}}
-      <h2>{{process.heading}}</h2>
-      <p>{{process.intro}}</p>
+<section class="panel panel-sites" id="svetaines">
+  <div class="panel-text">
+    <h2>{{websites.heading}}</h2>
+    <p class="lead">{{websites.intro}}</p>
+    <dl>
+{{#websites.items}}
+      <div><dt>{{name}}</dt><dd>{{body}}</dd></div>
+{{/websites.items}}
+    </dl>
+  </div>
+  <div class="panel-show devices" aria-hidden="true">
+    <div class="desktop">
+{{> partials/minisite.html }}
     </div>
-    <div class="steps">
+    <div class="phone">
+{{> partials/minisite.html }}
+    </div>
+  </div>
+</section>
+</div>
+
+<section class="try">
+  <h2>{{try.heading}}</h2>
+  <div class="try-name">
+    <label for="tryName">{{try.label}}</label>
+    <input id="tryName" type="text" maxlength="28" autocomplete="off" placeholder="{{try.placeholder}}">
+  </div>
+  <div class="try-row">
+{{#examples}}
+    <div class="ad">
+      <div class="ad-head"><span class="art" data-art="{{art}}"><svg aria-hidden="true"><use href="#art-{{art}}"/></svg></span><span><b data-name>{{name}}</b><small>{{hero.sponsored}}</small></span></div>
+      <p>{{text}}</p>
+      <div class="art ad-art" data-art="{{art}}"><svg aria-hidden="true"><use href="#art-{{art}}"/></svg></div>
+      <div class="ad-foot"><b>{{headline}}</b><span>{{button}}</span></div>
+    </div>
+{{/examples}}
+  </div>
+  <p class="try-note">{{try.note}}</p>
+</section>
+
+<section class="test-section" id="testas">
+{{> partials/quiz.html }}
+</section>
+
+<section class="process" id="procesas">
+  <h2>{{process.heading}}</h2>
+  <ol>
 {{#process.steps}}
-      <div class="step">
-        <h3>{{heading}}</h3>
-        <p>{{body}}</p>
-      </div>
+    <li><h3>{{heading}}</h3><p>{{body}}</p></li>
 {{/process.steps}}
-    </div>
-  </div>
+  </ol>
 </section>
 
-<!-- ============ OPEN ROLES ============ -->
-<section class="wash" id="roles">
-{{> partials/roles-teaser.html }}
-</section>
-
-<!-- ============ TESTIMONIALS ============ -->
-<section>
-  <div class="wrap">
-    <div class="section-head">
-      {{#testimonials.eyebrow}}
-        <span class="eyebrow">{{.}}</span>
-      {{/testimonials.eyebrow}}
-      <h2>{{testimonials.heading}}</h2>
-    </div>
-    <div class="t-grid">
-{{#testimonials.items}}
-      <div class="t-card">
-        <blockquote>{{quote}}</blockquote>
-        <cite><strong>{{author}}</strong>{{company}}</cite>
-      </div>
-{{/testimonials.items}}
-    </div>
-  </div>
-</section>
-
-<!-- ============ FAQ ============ -->
-<section id="faq">
-  <div class="wrap">
-    <div class="section-head">
-      {{#faq.eyebrow}}
-        <span class="eyebrow">{{.}}</span>
-      {{/faq.eyebrow}}
-      <h2>{{faq.heading}}</h2>
-    </div>
-    <div class="faq-list">
+<section class="faq" id="klausimai">
+  <h2>{{faq.heading}}</h2>
+  <div class="faq-list">
 {{#faq.items}}
-      <details>
-        <summary>{{question}}</summary>
-        <p>{{answer}}</p>
-      </details>
+    <details>
+      <summary>{{question}}</summary>
+      <p>{{answer}}</p>
+    </details>
 {{/faq.items}}
-    </div>
   </div>
 </section>
 
-<!-- ============ CONTACT ============ -->
-<section class="wash" id="contact">
-  <div class="wrap contact-grid">
-    <div class="contact-info">
-      {{#contact.eyebrow}}
-        <span class="eyebrow">{{.}}</span>
-      {{/contact.eyebrow}}
-      <h2>{{contact.heading}}</h2>
-      <p>{{contact.intro}}</p>
-      <div class="contact-line"><span>{{contact.labels.email}}</span><a href="mailto:{{site.email}}">{{site.email}}</a></div>
-      <div class="contact-line"><span>{{contact.labels.phone}}</span><a href="tel:{{site.phone_link}}">{{site.phone}}</a></div>
+<section class="contact" id="kontaktai">
+  <div class="contact-text">
+    <h2>{{contact.heading}}</h2>
+    <p>{{contact.intro}}</p>
+    <p class="direct"><a href="mailto:{{site.email}}">{{site.email}}</a><a href="tel:{{site.phone_link}}">{{site.phone}}</a></p>
 {{#site.office}}
-      <div class="contact-line"><span>{{contact.labels.office}}</span>{{site.office}}</div>
+    <p>{{site.office}}</p>
 {{/site.office}}
-    </div>
-{{#site.email}}
-    <form name="contact" method="POST" enctype="multipart/form-data" action="https://formsubmit.co/{{site.email}}">
-      <input type="hidden" name="_subject" value="{{contact.form_subject}}">
-      <input type="hidden" name="_next" value="{{paths.url_thanks}}">
-      <input type="hidden" name="_captcha" value="false">
-      <input type="hidden" name="_template" value="table">
-      <div class="form-row">
-        <div><label for="f-name">{{contact.labels.name}}</label><input id="f-name" name="name" required autocomplete="name"></div>
-        <div><label for="f-email">{{contact.labels.email}}</label><input id="f-email" name="email" type="email" required autocomplete="email"></div>
-      </div>
-      <div class="form-row">
-        <div>
-          <label for="f-phone">{{contact.labels.phone_field}} <span class="label-note">{{contact.labels.phone_optional}}</span></label>
-          <input id="f-phone" name="phone" type="tel" autocomplete="tel">
-        </div>
-        <div>
-          <label for="f-type">{{contact.labels.type}}</label>
-          <select id="f-type" name="type" data-candidate="{{contact.labels.type_candidate}}">
-            <option>{{contact.labels.type_employer}}</option>
-            <option>{{contact.labels.type_candidate}}</option>
-          </select>
-        </div>
-      </div>
-
-      <div id="cvBlock" hidden>
-        <label for="f-cv">{{contact.labels.cv}}</label>
-        <input id="f-cv" name="cv" type="file" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
-        <p class="field-note">{{contact.labels.cv_hint}}</p>
-      </div>
-      <div><label for="f-msg">{{contact.labels.message}}</label><textarea id="f-msg" name="message" required placeholder="{{contact.labels.message_placeholder}}"></textarea></div>
-      <button class="btn" type="submit">{{contact.submit_label}}</button>
-      <p class="form-note">{{contact.form_note}}</p>
-    </form>
-{{/site.email}}
-{{^site.email}}
-    <div class="form-fallback">
-      <p>{{contact.fallback_note}}</p>
-      <a class="btn" href="mailto:{{site.email}}">{{contact.fallback_cta}}</a>
-    </div>
-{{/site.email}}
   </div>
+  <form name="contact" method="POST" action="https://formsubmit.co/{{site.email}}">
+    <input type="hidden" name="_subject" value="{{contact.form_subject}}">
+    <input type="hidden" name="_next" value="{{paths.url_thanks}}">
+    <input type="hidden" name="_captcha" value="false">
+    <input type="hidden" name="_template" value="table">
+    <input class="honey" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <fieldset class="wide">
+      <legend>{{contact.labels.type}}</legend>
+      <div class="chips">
+{{#contact.type_options}}
+        <label><input type="radio" name="type" value="{{.}}" required><span>{{.}}</span></label>
+{{/contact.type_options}}
+      </div>
+    </fieldset>
+    <div class="wide"><label for="f-name">{{contact.labels.name}}</label><input id="f-name" name="name" required autocomplete="name"></div>
+    <div><label for="f-email">{{contact.labels.email}}</label><input id="f-email" name="email" type="email" required autocomplete="email"></div>
+    <div><label for="f-phone">{{contact.labels.phone}} <small>({{contact.labels.optional}})</small></label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
+    <div class="wide"><label for="f-msg">{{contact.labels.message}}</label><textarea id="f-msg" name="message" rows="4" required placeholder="{{contact.labels.message_placeholder}}"></textarea></div>
+    <div class="wide send">
+      <button class="btn" type="submit"><span data-text="{{contact.submit_label}}">{{contact.submit_label}}</span></button>
+      <small>{{contact.form_note}} <a href="{{paths.privacy}}">{{contact.privacy_link}}</a></small>
+    </div>
+  </form>
 </section>
+</main>
 
 {{> partials/footer.html }}
-
-{{> partials/roles-script.html }}
 </body>
 </html>

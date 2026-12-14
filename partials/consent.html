@@ -1,0 +1,9 @@
+<!-- Tracking IDs come from Site settings. Nothing loads before consent. -->
+<div class="consent" id="consent" role="region" aria-label="{{privacy.cookies_heading}}" data-ga="{{site.ga_id}}" data-pixel="{{site.meta_pixel_id}}" hidden>
+  <p>{{consent.text}}</p>
+  <a href="{{paths.privacy}}#slapukai">{{footer.privacy}}</a>
+  <div>
+    <button type="button" data-consent="no">{{consent.decline}}</button>
+    <button type="button" data-consent="yes">{{consent.accept}}</button>
+  </div>
+</div>

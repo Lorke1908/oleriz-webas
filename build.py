@@ -1,41 +1,33 @@
 #!/usr/bin/env python3
-"""Build the site: renders every page, in every language.
+"""Build the site from its templates and wording.
 
-    py build.py
+    python3 build.py
 
 Reads:
-    site.json          shared settings (site address, Formspree ID)
-    content.lt.json    all Lithuanian wording
-    content.en.json    all English wording
-    jobs.lt.json       Lithuanian job postings
-    jobs.en.json       English job postings
-    template*.html     page layouts, shared by both languages
+    site.json          shared settings (site address, email, phone)
+    content.lt.json    all wording
+    template*.html     page layouts, with shared pieces in partials/
 
 Writes:
-    index.html  roles.html  thanks.html          (Lithuanian, the default)
-    en/index.html  en/roles.html  en/thanks.html (English)
+    index.html  testas.html  privatumo-politika.html  thanks.html
+    sitemap.xml  robots.txt
 """
 import hashlib
 import html
 import io
 import json
-import os
 import re
-import sys
 
-# Lithuanian is the default language and lives at the site root.
-LANGS = [
-    {"code": "lt", "dir": "",   "label": "LT", "content": "content.lt.json", "jobs": "jobs.lt.json"},
-    {"code": "en", "dir": "en", "label": "EN", "content": "content.en.json", "jobs": "jobs.en.json"},
-]
+LANG = "lt"
+CONTENT = "content.lt.json"
 
 PAGES = [
     {"template": "template.html", "out": "index.html",
      "title": "meta.title", "description": "meta.description"},
-    {"template": "template-roles.html", "out": "roles.html",
-     "title": "meta.roles_title", "description": "meta.roles_description"},
-    {"template": "template-candidates.html", "out": "candidates.html",
-     "title": "meta.candidates_title", "description": "meta.candidates_description"},
+    {"template": "template-test.html", "out": "testas.html",
+     "title": "meta.test_title", "description": "meta.test_description"},
+    {"template": "template-privacy.html", "out": "privatumo-politika.html",
+     "title": "meta.privacy_title", "description": "meta.privacy_description"},
     {"template": "template-thanks.html", "out": "thanks.html",
      "title": "meta.thanks_title", "description": "meta.thanks_description",
      "noindex": True},
@@ -74,7 +66,7 @@ def render(lines, stack, out):
         m = BLOCK_OPEN.match(lines[i])
         if not m:
             out.append(VAR.sub(
-                lambda mo: html.escape(str(lookup(stack, mo.group(1))), quote=False),
+                lambda mo: html.escape(str(lookup(stack, mo.group(1))), quote=True),
                 lines[i]))
             i += 1
             continue
@@ -134,73 +126,90 @@ def asset_version(path):
     return h[:10]
 
 
-def paths_for(lang, page, site_url):
-    """Relative links out of this page, plus absolute URLs for SEO tags."""
-    root = "" if not lang["dir"] else "../"
-    other = [l for l in LANGS if l["code"] != lang["code"]][0]
-    other_root = root + (other["dir"] + "/" if other["dir"] else "")
-
-    def abs_url(l, out):
-        d = (l["dir"] + "/") if l["dir"] else ""
-        return site_url + d + ("" if out == "index.html" else out)
+def paths_for(page, site_url):
+    """Links out of this page, plus absolute URLs for SEO tags."""
+    def abs_url(out):
+        return site_url + ("" if out == "index.html" else out)
 
     return {
-        "root": root,
-        "home": "index.html",
-        # bare "#contact" on the homepage; "index.html#contact" from other pages
-        "home_anchor": "" if page["out"] == "index.html" else "index.html",
-        "roles": "roles.html",
-        "candidates": "candidates.html",
-        "thanks": "thanks.html",
-        "jobs": root + lang["jobs"],
-        "styles": root + "styles.css?v=" + asset_version("styles.css"),
-        "site_js": root + "site.js?v=" + asset_version("site.js"),
-        "other_home": other_root + "index.html",
-        "other_label": other["label"],
-        "other_code": other["code"],
-        "lang": lang["code"],
-        "url_self": abs_url(lang, page["out"]),
-        "url_thanks": abs_url(lang, "thanks.html"),
-        "url_lt": abs_url(LANGS[0], page["out"]),
-        "url_en": abs_url(LANGS[1], page["out"]),
+        "home": "./",
+        # bare "#kontaktai" on the homepage; "./#kontaktai" from other pages
+        "home_anchor": "" if page["out"] == "index.html" else "./",
+        "styles": "styles.css?v=" + asset_version("styles.css"),
+        "site_js": "site.js?v=" + asset_version("site.js"),
+        "privacy": "privatumo-politika.html",
+        "test": "testas.html",
+        "is_test": page["out"] == "testas.html",
+        "og_image": site_url + "og.png",
+        "lang": LANG,
+        "url_self": abs_url(page["out"]),
+        "url_thanks": abs_url("thanks.html"),
     }
+
+
+def business_data(site, content, site_url):
+    """Facts about the company in the format search engines read."""
+    data = {
+        "@context": "https://schema.org",
+        "@type": "ProfessionalService",
+        "name": site.get("company_name") or "Oleriz",
+        "url": site_url,
+        "image": site_url + "og.png",
+        "description": content["meta"]["description"],
+        "email": site["email"],
+        "telephone": site["phone_link"],
+        "areaServed": "LT",
+        "knowsLanguage": LANG,
+        "makesOffer": [
+            {"@type": "Offer", "itemOffered": {"@type": "Service", "name": content[k]["heading"]}}
+            for k in ("ads", "websites")],
+    }
+    if site.get("office"):
+        data["address"] = site["office"]
+    text = json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")
+    return '<script type="application/ld+json">%s</script>' % text
 
 
 def main():
     site = load("site.json")
-    site_url = site["url"]
-    if not site_url.endswith("/"):
-        site_url += "/"
+    site_url = site["url"].rstrip("/") + "/"
+    content = load(CONTENT)
 
-    built = []
-    for lang in LANGS:
-        content = load(lang["content"])
-        for page in PAGES:
-            template = io.open(page["template"], encoding='utf-8').read()
-            template = expand_includes(template)
-            ctx = dict(content)
-            ctx["site"] = site
-            ctx["paths"] = paths_for(lang, page, site_url)
-            ctx["page"] = {
-                "title": lookup([ctx], page["title"]),
-                "description": lookup([ctx], page["description"]),
-                "noindex": page.get("noindex", False),
-            }
-            out_lines = []
-            try:
-                render(template.split('\n'), [ctx], out_lines)
-            except (KeyError, SyntaxError) as e:
-                raise SystemExit("BUILD FAILED in %s (%s): %s"
-                                 % (page["template"], lang["code"], e))
-            dest = os.path.join(lang["dir"], page["out"]) if lang["dir"] else page["out"]
-            if lang["dir"]:
-                os.makedirs(lang["dir"], exist_ok=True)
-            io.open(dest, 'w', encoding='utf-8', newline='\n').write('\n'.join(out_lines))
-            built.append(dest.replace(os.sep, "/"))
+    for page in PAGES:
+        template = expand_includes(io.open(page["template"], encoding='utf-8').read())
+        ctx = dict(content)
+        ctx["site"] = site
+        ctx["paths"] = paths_for(page, site_url)
+        ctx["paths"]["tracking"] = bool(site.get("ga_id") or site.get("meta_pixel_id"))
+        ctx["page"] = {
+            "title": lookup([ctx], page["title"]),
+            "description": lookup([ctx], page["description"]),
+            "noindex": page.get("noindex", False),
+        }
+        out_lines = []
+        try:
+            render(template.split('\n'), [ctx], out_lines)
+        except (KeyError, SyntaxError) as e:
+            raise SystemExit("BUILD FAILED in %s: %s" % (page["template"], e))
+        html_text = '\n'.join(out_lines)
+        if page["out"] == "index.html":
+            html_text = html_text.replace(
+                "</head>", business_data(site, content, site_url) + "\n</head>", 1)
+        io.open(page["out"], 'w', encoding='utf-8', newline='\n').write(html_text)
+        print("built", page["out"])
 
-    print("built %d pages:" % len(built))
-    for b in built:
-        print("  ", b)
+    urls = [paths_for(p, site_url)["url_self"] for p in PAGES if not p.get("noindex")]
+    io.open("sitemap.xml", 'w', encoding='utf-8').write(
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + ''.join('  <url><loc>%s</loc></url>\n' % html.escape(u) for u in urls)
+        + '</urlset>\n')
+    io.open("robots.txt", 'w', encoding='utf-8').write(
+        "User-agent: *\nAllow: /\n\nSitemap: %ssitemap.xml\n" % site_url)
+
+    if not site.get("company_name"):
+        print("NOTE: company_name is empty in site.json, so the privacy policy "
+              "does not yet name the legal entity.")
 
 
 if __name__ == '__main__':
