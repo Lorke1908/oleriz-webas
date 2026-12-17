@@ -285,7 +285,7 @@
       {
         "heading": "Kas dar gauna duomenis",
         "paragraphs": [
-          "Formų žinutes mums persiunčia paslauga „FormSubmit“. Svetainė laikoma „GitHub Pages“ serveriuose. Duomenis taip pat tvarko mūsų el. pašto paslaugos teikėjas.",
+          "Formų žinutes mums persiunčia paslauga „FormSubmit“. Svetainė laikoma „Cloudflare Pages“ serveriuose. Duomenis taip pat tvarko mūsų el. pašto paslaugos teikėjas.",
           "Dalis šių teikėjų gali tvarkyti duomenis už Europos ekonominės erdvės ribų, taip pat JAV. Duomenų neparduodame."
         ]
       },

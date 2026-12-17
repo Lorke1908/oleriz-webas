@@ -3,7 +3,9 @@
 Website for Oleriz, a Lithuanian agency that runs Facebook ads and builds the
 websites they lead to.
 
-Live at **https://lorke1908.github.io/oleriz-webas/**
+Live at **https://oleriz.lt/**, hosted on Cloudflare Pages (project `oleriz-webas`),
+which rebuilds the site on every push to `main`. The old GitHub Pages workflow is
+disabled in the Actions tab.
 
 ## Managing the site (no code)
 
@@ -17,8 +19,9 @@ Live at **https://lorke1908.github.io/oleriz-webas/**
 | **Website text** | Every word on the site, the test questions, the privacy policy, and the titles and descriptions Google shows |
 | **Site settings** | Email, phone, company details, Google and Meta tracking IDs, site address |
 
-If the site does not change after saving, open the **Actions** tab on GitHub. A red
-cross means a field was left empty or broken. The old version stays online until it
+If the site does not change after saving, open the project's **Deployments** in the
+Cloudflare dashboard (Workers & Pages → oleriz-webas). A failed build means a field was
+left empty or broken. The old version stays online until it
 is fixed.
 
 Layout, colours and animation are in code and are not edited here.
