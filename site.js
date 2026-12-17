@@ -318,7 +318,16 @@
     var at = count - 1;                    // first stop is the second set's first ad
     var live = true, timer = null, flick = null;
 
-    var place = function (i) { return box.clientHeight / 2 - ads[i].offsetTop - ads[i].offsetHeight / 2; };
+    // On phones the feed sits under the text and fades in at its top edge;
+    // stop each ad below that fade so its name and "Reklama" stay readable.
+    var narrow = window.matchMedia("(max-width:820px)");
+    var place = function (i) {
+      var ad = ads[i], h = ad.offsetHeight;
+      var centred = box.clientHeight / 2 - ad.offsetTop - h / 2;
+      if (!narrow.matches) return centred;
+      var clear = 60 + 26 - box.offsetTop;  // fade height, room for the tilt and the pop, feed overhang
+      return Math.max(centred, clear - ad.offsetTop + h * 0.03);
+    };
     var rest = function () { gsap.set(ads, { scale: 0.94 }); };
 
     function next(first) {

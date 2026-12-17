@@ -50,6 +50,8 @@ def lookup(stack, key, default=_MISSING):
         for p in parts:
             if isinstance(cur, dict) and p in cur:
                 cur = cur[p]
+            elif isinstance(cur, list) and p.isdigit() and int(p) < len(cur):
+                cur = cur[int(p)]
             else:
                 cur = None
                 break

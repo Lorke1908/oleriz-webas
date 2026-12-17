@@ -41,7 +41,7 @@
       <div class="site">
         <div class="site-scene">
           <svg class="site-donut" aria-hidden="true"><use href="#art-donut"/></svg>
-          <div class="site-nav-mock" aria-hidden="true"><b>Skylė</b><i></i><i></i><i></i></div>
+          <div class="site-nav-mock" aria-hidden="true"><b>{{examples.0.name}}</b><i></i><i></i><i></i></div>
           <div class="site-copy">
             <strong>{{story.site_heading}}</strong>
             <p>{{story.site_text}}</p>
@@ -50,10 +50,10 @@
         </div>
       </div>
       <div class="chrome chrome-top" aria-hidden="true">
-        <div class="ad-head"><span class="art" data-art="donut"><svg><use href="#art-donut"/></svg></span><span><b>Skylė</b><small>{{hero.sponsored}}</small></span></div>
+        <div class="ad-head"><span class="art" data-art="donut"><svg><use href="#art-donut"/></svg></span><span><b>{{examples.0.name}}</b><small>{{hero.sponsored}}</small></span></div>
         <p>{{story.site_heading}}</p>
       </div>
-      <div class="chrome chrome-bottom" aria-hidden="true"><div class="ad-foot"><b>24 spurgos į biurą</b><span>Užsisakyti</span></div></div>
+      <div class="chrome chrome-bottom" aria-hidden="true"><div class="ad-foot"><b>{{examples.0.headline}}</b><span>{{examples.0.button}}</span></div></div>
     </div>
     <div class="toast"><span class="toast-dot"></span><div><b>{{story.toast_title}}</b><p>{{story.toast_text}}</p></div></div>
     <div class="tap" aria-hidden="true"></div>

@@ -37,11 +37,11 @@
       "button": "Užsisakyti"
     },
     {
-      "art": "glasses",
-      "name": "Optika Lęšis",
-      "text": "Pasimatuokite penkis rėmelius namuose.",
-      "headline": "Rėmeliai į namus",
-      "button": "Išsirinkti"
+      "art": "massage",
+      "name": "Masažo studija Ramu",
+      "text": "Nugara pavargo nuo kompiuterio? Atsipalaiduokite per valandą.",
+      "headline": "Pirmas masažas –20 %",
+      "button": "Rezervuoti"
     },
     {
       "art": "kettle",
@@ -51,10 +51,10 @@
       "button": "Registruotis"
     },
     {
-      "art": "cactus",
-      "name": "Dygliai",
-      "text": "Augalas, kuris atleis, jei pamiršite palaistyti.",
-      "headline": "Kaktusai su vazonu",
+      "art": "cosmetics",
+      "name": "Švytėk",
+      "text": "Natūrali kosmetika jautriai odai. Pristatome per 2 dienas.",
+      "headline": "Odos priežiūros rinkinys",
       "button": "Pirkti"
     }
   ],

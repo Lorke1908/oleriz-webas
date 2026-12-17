@@ -112,6 +112,7 @@ content:
       required: true
   - name: examples
     label: "Example ads"
+    description: "The first ad's name, headline and button are also used in the scroll story."
     type: object
     list: true
     fields:
@@ -120,7 +121,7 @@ content:
       type: select
       required: true
       options:
-        values: [donut, glasses, kettle, cactus]
+        values: [donut, massage, kettle, cosmetics]
     - name: name
       label: "Name"
       type: string
