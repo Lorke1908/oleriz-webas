@@ -32,22 +32,22 @@
     {
       "art": "donut",
       "name": "Spurginė",
-      "text": "Spurgos dar šiltos. Kas rytą nuo septynių.",
-      "headline": "24 spurgos į biurą",
+      "text": "Šiltos spurgos. Kiekvieną ryta nuo aštuntos ryto.",
+      "headline": "24 spurgos tiesiai į ofisą.",
       "button": "Užsisakyti"
     },
     {
       "art": "massage",
-      "name": "Masažo studija Ramu",
-      "text": "Nugara pavargo nuo kompiuterio? Atsipalaiduokite per valandą.",
-      "headline": "Pirmas masažas –20 %",
+      "name": "Masažo namai Poilsis",
+      "text": "Skauda nugara nuo sėdimo darbo? Atsipalaiduokite per valandą.",
+      "headline": "Pirmam masažui –20 %",
       "button": "Rezervuoti"
     },
     {
       "art": "kettle",
-      "name": "Salė 16",
-      "text": "Pirma treniruotė be įsipareigojimų.",
-      "headline": "Išbandykite salę",
+      "name": "Sporto salė",
+      "text": "Pirma treniruotė nemokamai.",
+      "headline": "Išbandyti salę",
       "button": "Registruotis"
     },
     {
