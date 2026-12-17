@@ -53,8 +53,8 @@
     {
       "art": "cosmetics",
       "name": "Švytėk",
-      "text": "Natūrali kosmetika jautriai odai. Pristatome per 2 dienas.",
-      "headline": "Odos priežiūros rinkinys",
+      "text": "Natūrali kosmetika jautriai odai. ",
+      "headline": "Jautrios odos priežiūros rinkinys",
       "button": "Pirkti"
     }
   ],
@@ -62,7 +62,7 @@
     "word_1": "Pamatė.",
     "word_2": "Paspaudė.",
     "word_3": "Užsisakė.",
-    "site_heading": "Karštos spurgos.",
+    "site_heading": "Šiltos spurgos.",
     "site_text": "Išsirink dėžutę, o mes ją pristatysime iki penktadienio 10-os ryto.",
     "site_button": "Užsisakyti dėžutę",
     "toast_title": "Nauja užklausa",
