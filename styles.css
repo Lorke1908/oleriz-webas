@@ -80,7 +80,7 @@ h2{font-size:clamp(38px,6.4vw,112px);line-height:.98;text-wrap:balance}
 .ad > p{padding:0 16px 14px}
 .ad-art{aspect-ratio:1;display:grid;place-items:center;overflow:hidden}
 .ad-art svg{width:78%;height:78%}
-.ad-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px}
+.ad-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 12px;padding:14px 16px}
 .ad-foot b{font-weight:700;line-height:1.15}
 .ad-foot span{background:var(--lilac-pale);border-radius:10px;padding:10px 14px;font-weight:650;white-space:nowrap}
 
@@ -183,6 +183,7 @@ h2{font-size:clamp(38px,6.4vw,112px);line-height:.98;text-wrap:balance}
 .panel dt{font-weight:750;font-size:20px;margin-bottom:4px}
 .panel dd{max-width:28ch}
 .panel-ads dd{color:#DCCFE3}
+.ads-note{margin-top:36px;max-width:34em;font-size:16px;color:#DCCFE3}
 
 .test{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:center}
 .variant{background:var(--white);color:var(--plum);border-radius:20px;overflow:hidden;padding-bottom:16px;position:relative}
@@ -201,6 +202,9 @@ h2{font-size:clamp(38px,6.4vw,112px);line-height:.98;text-wrap:balance}
 .mini{display:block}
 .mini i,.mini .mini-form b{display:block;border-radius:9px}
 .mini-hero{position:relative;height:58cqw;color:var(--white);overflow:hidden}
+.mini-hero[data-art=massage],.mini-hero[data-art=cosmetics],.mini-hero[data-art=kettle]{color:var(--plum)}
+.mini-hero[data-art=massage] b{font-size:7cqw}
+.mini-hero[data-art=massage] svg{top:auto;bottom:-1cqw;right:-1cqw;width:38cqw;height:38cqw}
 .mini-hero b{position:absolute;left:6cqw;top:12cqw;width:44cqw;font-weight:800;font-stretch:125%;font-size:8.6cqw;line-height:.96;letter-spacing:-.045em}
 .mini-hero svg{position:absolute;right:3cqw;top:5cqw;width:48cqw;height:48cqw}
 .mini-hero i{position:absolute;left:6cqw;bottom:7cqw;width:22cqw;height:7cqw;border-radius:9cqw;background:var(--orange)}
@@ -215,27 +219,27 @@ h2{font-size:clamp(38px,6.4vw,112px);line-height:.98;text-wrap:balance}
 .phone .mini-hero b{font-size:15cqw;width:88cqw;top:11cqw}
 .phone .mini-hero svg{width:88cqw;height:88cqw;top:36cqw;right:6cqw}
 .phone .mini-hero i{width:46cqw;height:14cqw;bottom:8cqw}
+.phone .mini-hero[data-art=massage] b{font-size:13cqw}
+.phone .mini-hero[data-art=massage] svg{top:auto;bottom:24cqw;right:6cqw;width:60cqw;height:60cqw}
 .phone .mini-row{grid-template-columns:1fr 1fr}.phone .mini-row span:last-child{display:none}
 
-/* ---- Try it ---- */
-.try,.process,.faq{padding:var(--space) var(--pad) 0}
-.try{overflow:hidden}
-.try-name{margin-top:clamp(40px,5vw,80px)}
-.try-name label{display:block;font-weight:650}
-.try-name input{
-  width:100%;border:0;border-bottom:4px solid var(--plum);border-radius:0;background:none;padding:6px 0 14px;
-  font-size:clamp(34px,7vw,120px);font-weight:800;font-stretch:125%;letter-spacing:-.045em;line-height:1.1;
-}
-.try-name input::placeholder{color:var(--lilac);opacity:1}
-.try-name input:focus{outline:none;border-color:var(--orange)}
-.try-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,1.6vw,26px);margin-top:clamp(36px,4vw,64px);align-items:start}
-.try-row .ad{background:var(--lilac-pale)}
-.try-row .ad > p{min-height:calc(3.9em + 14px)}
-.try-row .ad-foot{flex-direction:column;align-items:flex-start}
-.try-row .ad-foot span{background:var(--plum);color:var(--white)}
-.try-note{margin-top:28px;color:var(--plum-mid)}
+/* ---- Our work: real screenshots, unlike the example ads ---- */
+.work{padding:var(--space) var(--pad) 0}
+.work-item{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:48px clamp(40px,5vw,90px);align-items:center;margin-top:clamp(36px,5vw,80px)}
+.work-show{position:relative;padding:0 15% 5% 0}
+.work-show img{display:block;object-fit:cover;object-position:50% 0;background:var(--plum)}
+.work-desktop{width:100%;height:auto;aspect-ratio:1.42;border:10px solid var(--plum);border-radius:22px}
+/* stands beside the text in the big picture, with a white edge so the two frames stay apart */
+.work-phone{position:absolute;right:0;bottom:0;width:23%;height:auto;aspect-ratio:390/802;border:5px solid var(--plum);border-radius:15%/7.3%;box-shadow:0 0 0 6px var(--white)}
+.work h3{font-size:clamp(34px,4vw,72px);font-weight:800;font-stretch:125%;letter-spacing:-.045em;line-height:1}
+.work .lead{margin:18px 0 32px}
+.work dl{display:grid;grid-template-columns:1fr 1fr;gap:24px 32px}
+.work dt{font-weight:750;font-size:20px;margin-bottom:4px}
+.work .btn{margin-top:32px}
+.work-note{margin-top:28px;color:var(--plum-mid)}
 
 /* ---- Process ---- */
+.process,.faq{padding:var(--space) var(--pad) 0}
 .process ol{list-style:none;margin-top:clamp(36px,5vw,80px)}
 .process li{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:8px 48px;align-items:center;padding:clamp(14px,1.6vw,26px) 0}
 .process h3{font-size:clamp(36px,7.6vw,136px);line-height:1}
@@ -264,14 +268,14 @@ form > *{min-width:0}
 fieldset{border:0}
 .wide{grid-column:1/-1}
 form label,legend{font-weight:650}
-form label small{font-size:1em;font-weight:450;color:var(--plum-mid)}
+form label small,legend small{font-size:1em;font-weight:450;color:var(--plum-mid)}
 form > div > input,form textarea{display:block;width:100%;margin-top:8px;padding:16px 18px;border:2px solid transparent;border-radius:16px;background:var(--lilac-pale);line-height:1.3;transition:border-color .15s,background-color .15s}
 form textarea{resize:vertical;min-height:130px}
 form > div > input:focus,form textarea:focus{outline:none;border-color:var(--plum);background:var(--white)}
 form ::placeholder{color:var(--plum-mid);opacity:1}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .chips label{position:relative;cursor:pointer}
-.chips input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.chips input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
 .chips span{display:block;padding:12px 18px;border-radius:99px;background:var(--lilac-pale);font-weight:600;transition:background-color .2s,color .2s,transform .16s var(--ease-out)}
 .chips label:active span{transform:scale(.96)}
 .chips :checked + span{background:var(--plum);color:var(--white)}
@@ -301,12 +305,9 @@ form ::placeholder{color:var(--plum-mid);opacity:1}
   .q-answers button:hover{background:var(--plum);color:var(--white)}
   .chips label:hover input:not(:checked) + span{background:var(--lilac)}
   .faq details:not([open]):hover{background:#E4DAFF}
-  .try-row .ad-art svg{transition:transform .6s var(--ease-out)}
-  .try-row .ad:hover .ad-art svg{transform:rotate(-14deg) scale(1.12)}
 }
 
 /* ---- Website test ---- */
-.test-section{margin-top:var(--space);padding:0 clamp(0px,2vw,32px)}
 .quiz{
   position:relative;background:var(--lilac);border-radius:clamp(28px,4vw,56px);
   padding:clamp(44px,6vw,96px) clamp(20px,4.4vw,72px);
@@ -380,9 +381,7 @@ form ::placeholder{color:var(--plum-mid);opacity:1}
   .panel{grid-template-columns:1fr;min-height:0}
   .panel-show{max-width:640px;width:100%}
   .test{padding:30px 0}
-  .try-row{display:flex;overflow-x:auto;scroll-snap-type:x proximity;margin-inline:calc(var(--pad)*-1);padding-inline:var(--pad);scroll-padding-inline:var(--pad);scrollbar-width:none}
-  .try-row .ad{flex:0 0 280px;scroll-snap-align:start}
-  .contact,.faq,.quiz,.legal main{grid-template-columns:1fr}
+  .contact,.faq,.quiz,.legal main,.work-item{grid-template-columns:1fr}
 }
 @media (max-width:1000px){
   .site-header{grid-template-columns:auto 1fr auto;padding-left:20px}
@@ -409,14 +408,17 @@ form ::placeholder{color:var(--plum-mid);opacity:1}
   .hero{flex-direction:column;align-items:stretch;justify-content:flex-start;padding:104px var(--pad) 0}
   h1{font-size:12.2vw}
   .hero-sub{max-width:none;flex-direction:column;align-items:flex-start}
-  .feed-view{position:relative;inset:auto;flex:1 0 440px;margin:30px calc(var(--pad)*-1) 0;overflow:hidden;-webkit-mask:linear-gradient(transparent,#000 60px);mask:linear-gradient(transparent,#000 60px)}
-  .feed{top:-40px;bottom:-40px;right:auto;left:50%;width:270px;margin-left:-135px}
+  .feed-view{position:relative;inset:auto;flex:1 0 440px;margin:16px calc(var(--pad)*-1) 0;clip-path:inset(var(--cut,0px) 0 0)}
+  /* Posts leave at a clean edge that tilts and rounds like the posts themselves.
+     8px wider than a post on each side, the size of an ad when it pops. */
+  .feed{top:20px;bottom:-40px;right:auto;left:50%;width:270px;margin-left:-135px;clip-path:inset(0 -8px round 22px 22px 0 0)}
 
   .site-copy{width:auto;right:var(--pad);top:104px;transform:none}
   .site-copy strong{font-size:13vw}
   .site-copy p{margin:16px 0 20px}
   .site-donut{transform:translate(-50%,-50%) translateY(24svh)}
   .site-nav-mock{padding-top:26px}
+  .live .stage{clip-path:inset(80px 0 0)} /* nothing in the animation goes under the header */
   .live .words{font-size:15vw}
   .live .words span{top:88px;margin:0}
   .live .site-nav-mock{padding-top:94px}
@@ -428,7 +430,10 @@ form ::placeholder{color:var(--plum-mid);opacity:1}
 }
 @media (max-width:560px){
   body{font-size:17px}
-  .panel dl,form{grid-template-columns:1fr}
+  .panel dl,.work dl,form{grid-template-columns:1fr}
+  .work-desktop{border-width:6px;border-radius:16px}
+  .work-show{padding:0 17% 9% 0}
+  .work-phone{border-width:3px;width:25%;box-shadow:0 0 0 4px var(--white)}
   .variant b{padding:10px 10px 8px;font-size:13px}
   .variant span{margin:0 10px}
   .test{gap:8px}

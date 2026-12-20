@@ -15,7 +15,6 @@
   "nav": {
     "ads": "Reklama",
     "websites": "Svetainės",
-    "test": "Testas",
     "process": "Kaip dirbame",
     "faq": "Klausimai",
     "cta": "Aptarti projektą",
@@ -93,7 +92,8 @@
       "Spurgos nuo septynių",
       "Spurgos dar šiltos",
       "Spurgos į biurą"
-    ]
+    ],
+    "note": "Reklamos šiame puslapyje ir jose rodomos įmonės yra pavyzdžiai, o ne klientų darbai."
   },
   "websites": {
     "heading": "Svetainių kūrimas.",
@@ -117,11 +117,37 @@
       }
     ]
   },
-  "try": {
-    "heading": "Kaip atrodytų jūsų reklama?",
-    "label": "Įrašykite įmonės pavadinimą",
-    "placeholder": "Jūsų įmonė",
-    "note": "Reklamos ir įmonės šiame puslapyje yra pavyzdžiai, o ne klientų darbai."
+  "work": {
+    "heading": "Mūsų darbai",
+    "button": "Aplankyti svetainę",
+    "items": [
+      {
+        "name": "Garuva",
+        "text": "Pirčių ir kubilų parduotuvė. Tai mūsų pačių projektas: nupiešėme logotipą, parašėme tekstus ir sukūrėme visą svetainę.",
+        "image_desktop": "darbai/garuva-kompiuteris.jpg",
+        "image_phone": "darbai/garuva-telefonas.jpg",
+        "points": [
+          {
+            "name": "Logotipas",
+            "body": "Kubilas su garais, aiškiai matomas ir mažame ekrane."
+          },
+          {
+            "name": "Dizainas",
+            "body": "Sukurtas šiai parduotuvei. Telefone naudotis taip pat patogu kaip kompiuteryje."
+          },
+          {
+            "name": "Parduotuvė",
+            "body": "Prekės, krepšelis ir užsakymai tvarkomi „Shopify“ sistemoje."
+          },
+          {
+            "name": "Užklausos",
+            "body": "Apie kiekvieną prekę galima paklausti tiesiai iš jos puslapio."
+          }
+        ],
+        "link": "",
+        "note": "Parduotuvė dar ruošiama atidarymui."
+      }
+    ]
   },
   "test": {
     "heading": "Ar jūsų svetainė pasiruošusi reklamai?",
@@ -246,6 +272,8 @@
       "optional": "nebūtina",
       "office": "Biuras",
       "type": "Ko reikia?",
+      "type_hint": "galima rinktis kelis",
+      "type_required": "Pasirinkite bent vieną variantą.",
       "message": "Žinutė",
       "message_placeholder": "Pvz., turime baldų dirbtuvę Kaune ir norime daugiau užklausų virtuvėms."
     },
@@ -320,8 +348,7 @@
   },
   "footer": {
     "copyright": "© 2026 Oleriz",
-    "privacy": "Privatumo politika",
-    "test": "Svetainės testas"
+    "privacy": "Privatumo politika"
   },
   "thanks": {
     "heading": "Žinutė išsiųsta",

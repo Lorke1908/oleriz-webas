@@ -66,10 +66,6 @@ content:
       label: "Section: websites"
       type: string
       required: true
-    - name: test
-      label: "Website test (lead magnet)"
-      type: string
-      required: true
     - name: process
       label: "Section: how we work"
       type: string
@@ -199,6 +195,10 @@ content:
         label: "Body"
         type: text
         required: true
+    - name: note
+      label: "Note that the ads are examples"
+      type: text
+      required: true
     - name: test_headlines
       label: "Three test headlines (keep exactly 3)"
       type: string
@@ -228,26 +228,60 @@ content:
         label: "Body"
         type: text
         required: true
-  - name: try
-    label: "Section: try your own name"
+  - name: work
+    label: "Section: our work"
     type: object
     fields:
     - name: heading
       label: "Heading"
       type: string
       required: true
-    - name: label
-      label: "Label"
+    - name: button
+      label: "Button (shown when a project has a link)"
       type: string
       required: true
-    - name: placeholder
-      label: "Placeholder"
-      type: string
-      required: true
-    - name: note
-      label: "Note"
-      type: text
-      required: true
+    - name: items
+      label: "Projects"
+      type: object
+      list: true
+      fields:
+      - name: name
+        label: "Name"
+        type: string
+        required: true
+      - name: text
+        label: "Text"
+        type: text
+        required: true
+      - name: image_desktop
+        label: "Computer screenshot (file in the darbai folder)"
+        type: string
+        required: true
+      - name: image_phone
+        label: "Phone screenshot (file in the darbai folder)"
+        type: string
+        required: true
+      - name: points
+        label: "What we did"
+        type: object
+        list: true
+        fields:
+        - name: name
+          label: "Name"
+          type: string
+          required: true
+        - name: body
+          label: "Body"
+          type: text
+          required: true
+      - name: link
+        label: "Website address (empty = no button)"
+        type: string
+        required: false
+      - name: note
+        label: "Note (empty = hidden)"
+        type: string
+        required: false
   - name: test
     label: "Website test (lead magnet)"
     type: object
@@ -445,6 +479,14 @@ content:
         label: "Type"
         type: string
         required: true
+      - name: type_hint
+        label: "Type hint (several can be picked)"
+        type: string
+        required: true
+      - name: type_required
+        label: "Message when no type is picked"
+        type: string
+        required: true
       - name: message
         label: "Message"
         type: string
@@ -561,10 +603,6 @@ content:
       required: true
     - name: privacy
       label: "Privacy policy"
-      type: string
-      required: true
-    - name: test
-      label: "Website test (lead magnet)"
       type: string
       required: true
   - name: thanks

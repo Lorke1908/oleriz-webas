@@ -23,35 +23,25 @@
     if (e.key === "Escape" && root.classList.contains("menu-open")) { setMenu(false); toggle.focus(); }
   });
 
-  var tryName = $("#tryName");
-  if (tryName) {
-    var names = $$("[data-name]");
-    names.forEach(function (el) { el.dataset.original = el.textContent; });
-    var showName = function () {
-      var typed = tryName.value.trim();
-      names.forEach(function (el) { el.textContent = typed || el.dataset.original; });
-    };
-    tryName.addEventListener("input", showName);
-    showName();
-  }
-
   document.addEventListener("click", function (e) {
     if (root.classList.contains("menu-open") && !e.target.closest(".site-header")) setMenu(false);
   });
 
   /* The header never leaves. It tightens once the page moves, and a marker
-     slides to the link for whichever section is being read. */
+     slides to the link for whichever section is being read. After a click it goes
+     straight to the destination, without stopping at the sections passed on the way. */
   var header = $("#siteHeader");
   var marker = $(".nav-marker");
   var links = $$(".site-nav a");
   var current = null;
+  var goal = null;                         // where a clicked link is taking the page
 
   function updateHeader() {
     header.classList.toggle("tight", window.scrollY > 60);
-    var here = null;
+    var here = null, ahead = goal === null ? 0 : goal - window.scrollY;
     links.forEach(function (a) {
       var section = a.hash && a.pathname === location.pathname && $(a.hash);
-      if (section && section.getBoundingClientRect().top <= window.innerHeight * 0.4) here = a;
+      if (section && section.getBoundingClientRect().top - ahead <= window.innerHeight * 0.4) here = a;
     });
     if (here === current) return;
     if (current) current.removeAttribute("aria-current");
@@ -71,8 +61,8 @@
   updateHeader();
 
   function fillMessage(score) {
-    var box = $("#f-msg"), quiz = $(".quiz");
-    if (box && quiz && !box.value) box.value = quiz.dataset.message.replace("{score}", score);
+    var box = $("#f-msg");
+    if (box && !box.value) box.value = box.dataset.testMessage.replace("{score}", score);
   }
   var fromTest = /[?&]testas=([0-8])(&|$)/.exec(location.search);
   if (fromTest) fillMessage(fromTest[1]);
@@ -83,13 +73,33 @@
     if (url && navigator.sendBeacon) navigator.sendBeacon(url, JSON.stringify(data));
   }
   var contactForm = $('form[name="contact"]');
-  if (contactForm) contactForm.addEventListener("submit", function () {
-    var f = contactForm.elements;
-    copyToCrm(contactForm.dataset.crm, {
-      form: "contact", _honey: f._honey.value, type: f.type.value, name: f.name.value,
-      email: f.email.value, phone: f.phone.value, message: f.message.value
+  if (contactForm) setUpContact();
+
+  /* Several needs can be picked, but at least one. They are sent as one line of
+     text, because repeated fields can overwrite each other on the way. */
+  function setUpContact() {
+    var types = $$('[name="type"]', contactForm);
+    var picked = function () {
+      return types.filter(function (t) { return t.checked; }).map(function (t) { return t.value; }).join(", ");
+    };
+    var check = function () {
+      if (types.length) types[0].setCustomValidity(picked() ? "" : $(".chips", contactForm).dataset.required);
+    };
+    types.forEach(function (t) { t.addEventListener("change", check); });
+    window.addEventListener("pageshow", check);   // the browser may restore earlier choices
+    check();
+
+    contactForm.addEventListener("formdata", function (e) {
+      if (picked()) e.formData.set("type", picked());
     });
-  });
+    contactForm.addEventListener("submit", function () {
+      var f = contactForm.elements;
+      copyToCrm(contactForm.dataset.crm, {
+        form: "contact", _honey: f._honey.value, type: picked(), name: f.name.value,
+        email: f.email.value, phone: f.phone.value, message: f.message.value
+      });
+    });
+  }
 
   $$(".quiz").forEach(setUpQuiz);
   setUpConsent();
@@ -290,12 +300,32 @@
   /* ---- Smooth wheel scrolling. Touch keeps the phone's own. ---- */
   function smoothScroll() {
     if (!window.Lenis) return;
-    lenis = new Lenis({ lerp: 0.11, anchors: true });
+    lenis = new Lenis({ lerp: 0.11 });
     lenis.on("scroll", ScrollTrigger.update);
+
+    // Links to a section. Lenis can do this itself (anchors: true), but it stops
+    // short of the section when clicks land close together: the browser has already
+    // jumped there, and Lenis adds that to the position it remembers.
+    var release = function () { goal = null; updateHeader(); };
+    var follow = function (e) {
+      var a = e.target.closest("a[href*='#']");
+      if (!a || !a.hash || a.pathname !== location.pathname || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      var section = $(a.hash);
+      if (!section) return;
+      if (lenis.isScrolling !== "smooth") lenis.reset();   // start from where the page really is
+      goal = Math.min(section.getBoundingClientRect().top + window.scrollY, lenis.limit);
+      updateHeader();
+      lenis.scrollTo(goal, { onComplete: release });
+    };
+    document.addEventListener("click", follow);
+    lenis.on("virtual-scroll", function () { if (goal !== null) release(); });   // the visitor took over
     var tick = function (t) { if (lenis) lenis.raf(t * 1000); };
     gsap.ticker.add(tick);
     gsap.ticker.lagSmoothing(0);
-    return function () { gsap.ticker.remove(tick); lenis.destroy(); lenis = null; };
+    return function () {
+      document.removeEventListener("click", follow);
+      gsap.ticker.remove(tick); lenis.destroy(); lenis = null; goal = null;
+    };
   }
 
   /* ---- Hero: the feed flicks past dull posts and stops on an ad ---- */
@@ -318,15 +348,21 @@
     var at = count - 1;                    // first stop is the second set's first ad
     var live = true, timer = null, flick = null;
 
-    // On phones the feed sits under the text and fades in at its top edge;
-    // stop each ad below that fade so its name and "Reklama" stay readable.
+    // On phones the feed sits under the text and is cut off at its top edge;
+    // stop each ad just below it, with the end of the previous post showing.
     var narrow = window.matchMedia("(max-width:820px)");
+    // Phones: ads slide under the header and end there, hidden behind its middle,
+    // so nothing shows in the gap above it.
+    if (narrow.matches) {
+      var view = $(".feed-view");
+      var cut = function (self) { view.style.setProperty("--cut", Math.round(self.progress * view.offsetHeight) + "px"); };
+      ScrollTrigger.create({ trigger: view, start: "top 39px", end: "bottom 39px", onUpdate: cut, onRefresh: cut });
+    }
     var place = function (i) {
       var ad = ads[i], h = ad.offsetHeight;
       var centred = box.clientHeight / 2 - ad.offsetTop - h / 2;
       if (!narrow.matches) return centred;
-      var clear = 60 + 26 - box.offsetTop;  // fade height, room for the tilt and the pop, feed overhang
-      return Math.max(centred, clear - ad.offsetTop + h * 0.03);
+      return Math.max(centred, 52 - ad.offsetTop + h * 0.03);   // 3% is how far the pop reaches up
     };
     var rest = function () { gsap.set(ads, { scale: 0.94 }); };
 
@@ -337,14 +373,18 @@
         gsap.set(ads[at + count], { scale: 0.94 });
         gsap.set(ads[at], { scale: 1.06 });
       }
+      // only ever one move at a time: a second chain makes the feed stall mid-move
+      if (timer) { timer.kill(); timer = null; }
+      if (flick) flick.kill();
       var from = ads[at];
       at += 1;
       flick = gsap.timeline({ onComplete: function () {
-        timer = gsap.delayedCall(1.5, function () { if (live) next(); else timer = null; });
+        timer = gsap.delayedCall(1.5, function () { timer = null; if (live) next(); });
       } });
       if (!first) flick.to(from, { scale: 0.94, duration: 0.3, ease: "power2.out" }, 0);
-      flick.to(track, { y: function () { return place(at); }, duration: first ? 2.1 : 1.25, ease: first ? "expo.out" : "expo.inOut" }, 0)
-           .to(ads[at], { scale: 1.06, duration: 0.6, ease: "back.out(2.2)" }, first ? 0.9 : 0.95);
+      // an even glide between ads: no slow start that reads as a stall
+      flick.to(track, { y: function () { return place(at); }, duration: first ? 1.6 : 1.1, ease: first ? "power3.out" : "sine.inOut" }, 0)
+           .to(ads[at], { scale: 1.06, duration: 0.5, ease: "back.out(1.8)" }, first ? 0.7 : 0.7);
     }
     rest();
     gsap.set(track, { y: 0 });
@@ -398,10 +438,17 @@
     var splits = words.map(function (w) { return SplitText.create(w, { type: "chars", mask: "chars", charsClass: "ch" }); });
     var copy = SplitText.create(".site-copy strong", { type: "words", mask: "words", wordsClass: "ln" });
 
-    var closed = function () {
-      var t = cy - card / 2, b = H - cy - card / 2;
-      return "inset(" + t + "px " + (W - cx - card / 2) + "px " + b + "px " + (cx - card / 2) + "px round 0px)";
+    // Phones: the header covers much of the screen's width, so the website opens
+    // below it. Keep in step with .live .stage in styles.css.
+    var lid = wide ? 0 : 80;
+    var cut = function (top, right, bottom, left, upper, lower) {
+      return "inset(" + [top, right, bottom, left].join("px ") + "px round " +
+        [upper, upper, lower, lower].join("px ") + "px)";
     };
+    var closed = function () {
+      return cut(cy - card / 2, W - cx - card / 2, H - cy - card / 2, cx - card / 2, 0, 0);
+    };
+    var opened = cut(lid, 0, 0, 0, wide ? 0 : 28, 0);
     var buttonSpot = function () {         // the website's own button, before any scaling
       var b = $(".site-button", section), el = b, x = b.offsetWidth * 0.62, y = b.offsetHeight * 0.6;
       while (el && el !== stage) { x += el.offsetLeft; y += el.offsetTop; el = el.offsetParent; }
@@ -444,7 +491,7 @@
       .addLabel("open", "+=0.35");
 
     // the picture opens into the whole website
-    tl.fromTo(".live .site", { clipPath: closed }, { clipPath: "inset(0px 0px 0px 0px round 0px)", duration: 1.4, ease: "power3.inOut" }, "open")
+    tl.fromTo(".live .site", { clipPath: closed }, { clipPath: opened, duration: 1.4, ease: "power3.inOut" }, "open")
       .fromTo(".chrome-top", { y: 0, autoAlpha: 1 }, { y: function () { return -H * 0.62; }, autoAlpha: 0, duration: 1.15, ease: "power3.inOut" }, "open")
       .fromTo(".chrome-bottom", { y: 0, autoAlpha: 1 }, { y: function () { return H * 0.62; }, autoAlpha: 0, duration: 1.15, ease: "power3.inOut" }, "open")
       .fromTo(".site-donut",
@@ -464,9 +511,9 @@
       .to(".tap", { scale: 1.5, autoAlpha: 0, duration: 0.2 })
       .to(".site-button", { scale: 1, duration: 0.2 }, "<")
       .addLabel("sent")
-      .to(".live .world", { scale: wide ? 0.58 : 0.66, y: 94, duration: 1.1, ease: "power3.inOut" }, "sent")
+      .to(".live .world", { scale: wide ? 0.58 : 0.72, y: wide ? 94 : 94 - lid * 0.72, duration: 1.1, ease: "power3.inOut" }, "sent")
       .to(".live .site", { borderRadius: 48, duration: 0.4 }, "sent")
-      .to(".live .site", { clipPath: "inset(0px 0px 0px 0px round 48px)", duration: 0.4 }, "sent")
+      .fromTo(".live .site", { clipPath: opened }, { clipPath: cut(lid, 0, 0, 0, 48, 48), duration: 0.4, immediateRender: false }, "sent")
       .to(".site-donut", { rotation: 330, duration: 1.4 }, "sent")
       .to(splits[2].chars, { yPercent: 0, duration: 0.6, stagger: 0.03, ease: "power3.out" }, "sent+=0.6")
       .to(".live .toast", { y: 0, scale: 1, autoAlpha: 1, duration: 0.45, ease: "back.out(1.8)" }, "sent+=0.85")
@@ -516,7 +563,7 @@
 
   /* ---- Section headings rise line by line ---- */
   function headings() {
-    $$(".panel h2, .try h2, .process h2, .faq h2, .contact h2, .quiz-intro h2").forEach(function (h) {
+    $$(".panel h2, .work h2, .process h2, .faq h2, .contact h2, .quiz-intro h2").forEach(function (h) {
       SplitText.create(h, {
         type: "lines", mask: "lines", linesClass: "ln", autoSplit: true,
         onSplit: function (s) {
@@ -530,12 +577,6 @@
   }
 
   function rest() {
-    if ($(".try-row") && window.innerWidth >= 1100) {
-      $$(".try-row .ad").forEach(function (ad, i) {
-        gsap.from(ad, { y: 120 + i * 90, rotation: i % 2 ? 5 : -5, ease: "none",
-          scrollTrigger: { trigger: ".try-row", start: "top bottom", end: "top 45%", scrub: 0.6 } });
-      });
-    }
     // each step takes on full ink as it reaches the reader
     $$(".process li").forEach(function (li) {
       gsap.fromTo($("h3", li), { color: "#CBB7FF", x: 0 }, { color: "#24102B", x: 0, ease: "none",

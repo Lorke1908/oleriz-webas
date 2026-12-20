@@ -70,6 +70,7 @@
       <div><dt>{{name}}</dt><dd>{{body}}</dd></div>
 {{/ads.items}}
     </dl>
+    <p class="ads-note">{{ads.note}}</p>
   </div>
   <div class="panel-show test" aria-hidden="true">
 {{#ads.test_headlines}}
@@ -99,27 +100,31 @@
 </section>
 </div>
 
-<section class="try">
-  <h2>{{try.heading}}</h2>
-  <div class="try-name">
-    <label for="tryName">{{try.label}}</label>
-    <input id="tryName" type="text" maxlength="28" autocomplete="off" placeholder="{{try.placeholder}}">
-  </div>
-  <div class="try-row">
-{{#examples}}
-    <div class="ad">
-      <div class="ad-head"><span class="art" data-art="{{art}}"><svg aria-hidden="true"><use href="#art-{{art}}"/></svg></span><span><b data-name>{{name}}</b><small>{{hero.sponsored}}</small></span></div>
-      <p>{{text}}</p>
-      <div class="art ad-art" data-art="{{art}}"><svg aria-hidden="true"><use href="#art-{{art}}"/></svg></div>
-      <div class="ad-foot"><b>{{headline}}</b><span>{{button}}</span></div>
+<section class="work" id="darbai">
+  <h2>{{work.heading}}</h2>
+{{#work.items}}
+  <article class="work-item">
+    <div class="work-show" aria-hidden="true">
+      <img class="work-desktop" src="{{image_desktop}}" alt="" width="1600" height="1260" loading="lazy">
+      <img class="work-phone" src="{{image_phone}}" alt="" width="620" height="1275" loading="lazy">
     </div>
-{{/examples}}
-  </div>
-  <p class="try-note">{{try.note}}</p>
-</section>
-
-<section class="test-section" id="testas">
-{{> partials/quiz.html }}
+    <div class="work-text">
+      <h3>{{name}}</h3>
+      <p class="lead">{{text}}</p>
+      <dl>
+{{#points}}
+        <div><dt>{{name}}</dt><dd>{{body}}</dd></div>
+{{/points}}
+      </dl>
+{{#link}}
+      <a class="btn" href="{{.}}" target="_blank" rel="noopener"><span data-text="{{work.button}}">{{work.button}}</span></a>
+{{/link}}
+{{#note}}
+      <p class="work-note">{{.}}</p>
+{{/note}}
+    </div>
+  </article>
+{{/work.items}}
 </section>
 
 <section class="process" id="procesas">
@@ -159,17 +164,17 @@
     <input type="hidden" name="_template" value="table">
     <input class="honey" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
     <fieldset class="wide">
-      <legend>{{contact.labels.type}}</legend>
-      <div class="chips">
+      <legend>{{contact.labels.type}} <small>({{contact.labels.type_hint}})</small></legend>
+      <div class="chips" data-required="{{contact.labels.type_required}}">
 {{#contact.type_options}}
-        <label><input type="radio" name="type" value="{{.}}" required><span>{{.}}</span></label>
+        <label><input type="checkbox" name="type" value="{{.}}"><span>{{.}}</span></label>
 {{/contact.type_options}}
       </div>
     </fieldset>
     <div class="wide"><label for="f-name">{{contact.labels.name}}</label><input id="f-name" name="name" required autocomplete="name"></div>
     <div><label for="f-email">{{contact.labels.email}}</label><input id="f-email" name="email" type="email" required autocomplete="email"></div>
     <div><label for="f-phone">{{contact.labels.phone}} <small>({{contact.labels.optional}})</small></label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
-    <div class="wide"><label for="f-msg">{{contact.labels.message}}</label><textarea id="f-msg" name="message" rows="4" required placeholder="{{contact.labels.message_placeholder}}"></textarea></div>
+    <div class="wide"><label for="f-msg">{{contact.labels.message}}</label><textarea id="f-msg" data-test-message="{{test.contact_message}}" name="message" rows="4" required placeholder="{{contact.labels.message_placeholder}}"></textarea></div>
     <div class="wide send">
       <button class="btn" type="submit"><span data-text="{{contact.submit_label}}">{{contact.submit_label}}</span></button>
       <small>{{contact.form_note}} <a href="{{paths.privacy}}">{{contact.privacy_link}}</a></small>
