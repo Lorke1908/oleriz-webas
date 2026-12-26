@@ -6,7 +6,7 @@
   "office": "",
   "company_name": "",
   "company_code": "",
-  "crm_form_url": "",
+  "crm_form_url": "https://crm.oleriz.lt/api/hooks/website",
   "google_verification": "",
   "ga_id": "",
   "meta_pixel_id": ""
