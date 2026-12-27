@@ -70,7 +70,7 @@
   /* A copy of each form goes to the CRM, if site.json has its address. The email
      is sent separately, so a problem with the CRM never loses a message. */
   function copyToCrm(url, data) {
-    if (url && navigator.sendBeacon) navigator.sendBeacon(url, JSON.stringify(data));
+    return !!(url && navigator.sendBeacon && navigator.sendBeacon(url, JSON.stringify(data)));
   }
   var contactForm = $('form[name="contact"]');
   if (contactForm) setUpContact();
@@ -92,12 +92,43 @@
     contactForm.addEventListener("formdata", function (e) {
       if (picked()) e.formData.set("type", picked());
     });
-    contactForm.addEventListener("submit", function () {
+    /* The form is sent in the background, so a slow or failing email service never
+       shows the visitor an error. Once the CRM has the message, the visitor goes to
+       the thanks page even if the email fails. If neither works, the form is sent
+       the old way, straight to the email service. */
+    var button = $('button[type="submit"]', contactForm);
+    window.addEventListener("pageshow", function () { button.disabled = false; });
+    contactForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (button.disabled) return;
+      button.disabled = true;
       var f = contactForm.elements;
-      copyToCrm(contactForm.dataset.crm, {
-        form: "contact", _honey: f._honey.value, type: picked(), name: f.name.value,
-        email: f.email.value, phone: f.phone.value, message: f.message.value
-      });
+      var fields = {
+        type: picked(), name: f.name.value, email: f.email.value,
+        phone: f.phone.value, message: f.message.value
+      };
+      var inCrm = copyToCrm(contactForm.dataset.crm,
+        Object.assign({ form: "contact", _honey: f._honey.value }, fields));
+      var thanks = function () { window.location.href = f._next.value; };
+      var stop = window.AbortController ? new AbortController() : null;
+      var timer = setTimeout(function () { if (stop) stop.abort(); }, 10000);
+      fetch(contactForm.action.replace("formsubmit.co/", "formsubmit.co/ajax/"), {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(Object.assign({
+          _subject: f._subject.value, _template: "table", _honey: f._honey.value
+        }, fields)),
+        signal: stop ? stop.signal : undefined
+      }).then(function (r) {
+        return r.json().then(function (d) {
+          if (!r.ok || String(d.success) !== "true") throw new Error(d.message || "HTTP " + r.status);
+        });
+      }).then(thanks, function (err) {
+        console.error("Contact form:", err);
+        if (inCrm) return thanks();
+        button.disabled = false;
+        HTMLFormElement.prototype.submit.call(contactForm);
+      }).then(function () { clearTimeout(timer); });
     });
   }
 

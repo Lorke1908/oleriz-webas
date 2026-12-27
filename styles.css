@@ -350,7 +350,8 @@ form ::placeholder{color:var(--plum-mid);opacity:1}
 .quiz form small{display:block;font-size:16px;margin-top:14px;color:#DCCFE3}
 .q-error{color:#FFC1A8;font-weight:650}
 .q-next{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center;margin-top:24px}
-.honey{position:absolute!important;left:-9999px;width:1px!important;height:1px}
+/* Spam trap. Not drawn at all, so browsers and password managers never fill it in. */
+.honey{display:none!important}
 
 /* ---- Test page and privacy policy ---- */
 .test-page{background:var(--lilac)}
