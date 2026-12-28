@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "Meta/Google reklama ir svetainių kūrimas",
-    "description": "Kuriame Facebook reklamas, prie kurių žmonės sustoja, ir svetaines, kuriose jie palieka užklausą. Lietuviškai, Lietuvos įmonėms.",
+    "title": "Meta/Google reklama, svetainės ir AI automatizacijos",
+    "description": "Kuriame Facebook reklamas, prie kurių žmonės sustoja, ir svetaines, kuriose jie palieka užklausą. Į užklausas padeda atsakyti AI automatizacijos. Lietuviškai, Lietuvos įmonėms.",
     "thanks_title": "Žinutė išsiųsta | Oleriz",
     "thanks_description": "Ačiū, kad parašėte.",
     "test_title": "Ar jūsų svetainė pasiruošusi reklamai? Nemokamas testas | Oleriz",
@@ -15,6 +15,8 @@
   "nav": {
     "ads": "Reklama",
     "websites": "Svetainės",
+    "automation": "Automatizacijos",
+    "work": "Darbai",
     "process": "Kaip dirbame",
     "faq": "Klausimai",
     "cta": "Aptarti projektą",
@@ -23,49 +25,58 @@
   },
   "hero": {
     "heading": "Rinkodara, kuri veikia.",
-    "intro": "Esame rezultatais vežama soc. tinklų marketingo ir svetainių kūrimo agentūra. ",
+    "intro": "Esame rezultatais vežama soc. tinklų marketingo, svetainių kūrimo ir AI automatizacijų agentūra.",
     "cta": "Aptarti projektą",
-    "sponsored": "Reklama"
+    "sponsored": "Reklama",
+    "photo": "/foto/hero.webp",
+    "photo_medium": "/foto/hero-vidutine.webp",
+    "photo_phone": "/foto/hero-telefonas.webp"
   },
-  "examples": [
-    {
-      "art": "donut",
-      "name": "Spurginė",
-      "text": "Šiltos spurgos. Kiekvieną ryta nuo aštuntos ryto.",
-      "headline": "24 spurgos tiesiai į ofisą.",
-      "button": "Užsisakyti"
-    },
-    {
-      "art": "massage",
-      "name": "Masažo namai Poilsis",
-      "text": "Skauda nugara nuo sėdimo darbo? Atsipalaiduokite per valandą.",
-      "headline": "Pirmam masažui –20 %",
-      "button": "Rezervuoti"
-    },
-    {
-      "art": "kettle",
-      "name": "Sporto salė",
-      "text": "Pirma treniruotė nemokamai.",
-      "headline": "Išbandyti salę",
-      "button": "Registruotis"
-    },
-    {
-      "art": "cosmetics",
-      "name": "Švytėk",
-      "text": "Natūrali kosmetika jautriai odai. ",
-      "headline": "Jautrios odos priežiūros rinkinys",
-      "button": "Pirkti"
-    }
-  ],
   "story": {
     "word_1": "Pamatė.",
     "word_2": "Paspaudė.",
     "word_3": "Užsisakė.",
+    "ad_name": "Spurginė",
+    "ad_text": "Šiltos spurgos. Kiekvieną rytą nuo aštuntos ryto.",
+    "ad_headline": "6 spurgos tiesiai į ofisą.",
+    "ad_button": "Užsisakyti",
     "site_heading": "Šiltos spurgos.",
     "site_text": "Išsirink dėžutę, o mes ją pristatysime iki penktadienio 10-os ryto.",
     "site_button": "Užsisakyti dėžutę",
     "toast_title": "Nauja užklausa",
-    "toast_text": "„Pagaminti 24 spurgas penktadieniui.“"
+    "toast_text": "„6 spurgos penktadienio rytui.“",
+    "flavours": [
+      {
+        "name": "Braškė",
+        "color": "#FFB8D2",
+        "photo": "/foto/spurga-braske.webp",
+        "photo_above": "/foto/spurga-braske-is-virsaus.webp"
+      },
+      {
+        "name": "Mėlynė",
+        "color": "#DADDFF",
+        "photo": "/foto/spurga-melyne.webp",
+        "photo_above": "/foto/spurga-melyne-is-virsaus.webp"
+      },
+      {
+        "name": "Pistacija",
+        "color": "#DCEBAF",
+        "photo": "/foto/spurga-pistacija.webp",
+        "photo_above": "/foto/spurga-pistacija-is-virsaus.webp"
+      },
+      {
+        "name": "Šokoladas",
+        "color": "#F2CDA6",
+        "photo": "/foto/spurga-sokoladas.webp",
+        "photo_above": "/foto/spurga-sokoladas-is-virsaus.webp"
+      },
+      {
+        "name": "Citrina",
+        "color": "#FFE98A",
+        "photo": "/foto/spurga-citrina.webp",
+        "photo_above": "/foto/spurga-citrina-is-virsaus.webp"
+      }
+    ]
   },
   "ads": {
     "heading": "Facebook reklama",
@@ -88,12 +99,24 @@
         "body": "Silpnus skelbimus išjungiame, o veikiantiems skiriame daugiau biudžeto."
       }
     ],
-    "test_headlines": [
-      "Spurgos nuo septynių",
-      "Spurgos dar šiltos",
-      "Spurgos į biurą"
-    ],
-    "note": "Reklamos šiame puslapyje ir jose rodomos įmonės yra pavyzdžiai, o ne klientų darbai."
+    "note": "Reklamos šiame puslapyje ir jose rodomos įmonės yra pavyzdžiai, o ne klientų darbai.",
+    "tests": [
+      {
+        "photo": "/foto/spurga-sokoladas.webp",
+        "color": "#F2CDA6",
+        "headline": "Spurgos nuo septynių"
+      },
+      {
+        "photo": "/foto/spurga-braske.webp",
+        "color": "#FFB8D2",
+        "headline": "Spurgos dar šiltos"
+      },
+      {
+        "photo": "/foto/spurgos-dezute.webp",
+        "color": "#FFE98A",
+        "headline": "Spurgos į biurą"
+      }
+    ]
   },
   "websites": {
     "heading": "Svetainių kūrimas.",
@@ -115,7 +138,82 @@
         "name": "Atnaujinimas",
         "body": "Kainas, tekstus ir nuotraukas galėsite pasikeisti patys."
       }
+    ],
+    "example_name": "Poilsis",
+    "example_heading": "Pirmam masažui –20 %",
+    "example_photo": "/foto/masazas.webp",
+    "example_photos": [
+      "/foto/ranksluosciai.webp",
+      "/foto/akmenys.webp",
+      "/foto/galvos-masazas.webp"
     ]
+  },
+  "automation": {
+    "heading": "AI automatizacijos",
+    "intro": "Sujungiame jūsų el. paštą, formas ir programas, kad pasikartojantys darbai vyktų patys, net kai nedirbate.",
+    "items": [
+      {
+        "name": "Užklausos",
+        "body": "Kiekviena užklausa surūšiuojama ir įrašoma į klientų sąrašą, kad nė viena nepasimestų."
+      },
+      {
+        "name": "Atsakymai",
+        "body": "Į dažnus klausimus klientai gauna atsakymą iš karto, bet kuriuo paros metu."
+      },
+      {
+        "name": "Dokumentai",
+        "body": "Pasiūlymai, sąskaitos ir priminimai paruošiami pagal jūsų pavyzdžius."
+      },
+      {
+        "name": "Kontrolė",
+        "body": "Jūs nusprendžiate, ką sistema siunčia pati, o ką pirmiausia parodo jums."
+      }
+    ],
+    "time_night": "22:47",
+    "time_morning": "08:00",
+    "message": [
+      {
+        "text": "Sveiki, reikia pakeisti",
+        "word": "padangas",
+        "after": ""
+      },
+      {
+        "text": "mano",
+        "word": "VW Golf",
+        "after": "."
+      },
+      {
+        "text": "Ar tiktų",
+        "word": "antradienį po 17 val.",
+        "after": "?"
+      },
+      {
+        "text": "Ačiū,",
+        "word": "Tomas",
+        "after": ""
+      }
+    ],
+    "client_name": "Tomas",
+    "client_item": "VW Golf",
+    "client_need": "Padangų keitimas",
+    "reply": "Sveiki, Tomai! Antradienį 17:30 turime laisvą vietą. Tinka?",
+    "quote": [
+      {
+        "name": "4 padangų keitimas",
+        "price": "40 €"
+      },
+      {
+        "name": "Balansavimas",
+        "price": "20 €"
+      },
+      {
+        "name": "Iš viso",
+        "price": "60 €"
+      }
+    ],
+    "booking": "Antradienis, 17:30",
+    "approve": "Patvirtinti",
+    "approved": "Patvirtinta"
   },
   "work": {
     "heading": "Mūsų darbai",
@@ -124,8 +222,8 @@
       {
         "name": "Garuva",
         "text": "Pirčių ir kubilų parduotuvė. Tai mūsų pačių projektas: nupiešėme logotipą, parašėme tekstus ir sukūrėme visą svetainę.",
-        "image_desktop": "darbai/garuva-kompiuteris.jpg",
-        "image_phone": "darbai/garuva-telefonas.jpg",
+        "image_desktop": "/darbai/garuva-kompiuteris.jpg",
+        "image_phone": "/darbai/garuva-telefonas.jpg",
         "points": [
           {
             "name": "Logotipas",
@@ -239,23 +337,28 @@
     "items": [
       {
         "question": "Kiek tai kainuoja?",
-        "answer": "Kaina priklauso nuo to, ar reikia reklamos, svetainės, ar abiejų. Po pirmo pokalbio gausite tikslią sumą raštu, dar prieš pradedant darbus."
+        "short": "Priklauso.",
+        "answer": "Nuo to, kurių paslaugų reikia. Po pirmo pokalbio gausite tikslią sumą raštu, dar prieš pradedant darbus."
       },
       {
         "question": "Ar reklamos biudžetas įeina į kainą?",
-        "answer": "Ne. Reklamos biudžetą mokate tiesiogiai „Meta“, o mums mokate už darbą. Taip visada matote, kiek išleista pačiai reklamai."
+        "short": "Ne.",
+        "answer": "Reklamos biudžetą mokate tiesiogiai „Meta“, o mums mokate už darbą. Taip visada matote, kiek išleista pačiai reklamai."
       },
       {
         "question": "Jau turiu svetainę. Ar reikia naujos?",
-        "answer": "Nebūtinai. Peržiūrėsime turimą ir pasakysime, ar užtenka ją pataisyti, ar reklamai geriau sukurti atskirą puslapį."
+        "short": "Nebūtinai.",
+        "answer": "Peržiūrėsime turimą ir pasakysime, ar užtenka ją pataisyti, ar reklamai geriau sukurti atskirą puslapį."
       },
       {
         "question": "Ar galiu užsakyti tik vieną paslaugą?",
-        "answer": "Taip. Galime kurti tik svetainę arba tvarkyti tik reklamą. Jei manysime, kad viena be kitos neveiks, pasakysime iš karto."
+        "short": "Taip.",
+        "answer": "Galime kurti tik svetainę, tvarkyti tik reklamą arba įdiegti tik automatizaciją. Jei manysime, kad viena be kitos neveiks, pasakysime iš karto."
       },
       {
         "question": "Kam priklauso svetainė ir reklamos paskyra?",
-        "answer": "Jums. Reklamos paskyrą kuriame jūsų įmonės vardu, o svetainė lieka jūsų, net jei nuspręsite toliau dirbti be mūsų."
+        "short": "Jums.",
+        "answer": "Reklamos paskyrą kuriame jūsų įmonės vardu, o svetainė lieka jūsų, net jei nuspręsite toliau dirbti be mūsų."
       }
     ]
   },
@@ -281,6 +384,7 @@
       "Reklamos ir svetainės",
       "Facebook reklamos",
       "Svetainės",
+      "AI automatizacijos",
       "Dar nežinau"
     ],
     "privacy_link": "Privatumo politika"

@@ -58,7 +58,8 @@ agrees. Both forms count as a lead.
 | `content.lt.json`, `site.json` | Text and settings, edited through the CMS |
 | `template*.html`, `partials/` | Page layouts and shared pieces |
 | `styles.css`, `site.js` | Styling and animation |
-| `vendor/` | GSAP, ScrollTrigger and SplitText (free GreenSock licence), Lenis (MIT) |
+| `foto/` | Hero photo (CC0, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Smiling_woman_with_a_phone_(Unsplash).jpg)) and the doughnuts, which were drawn for this site. Its sky was extended upward so the menu has room. The four massage pictures are from StockSnap (CC0). Photos can be swapped in Pages CMS |
+| `vendor/` | GSAP, ScrollTrigger and SplitText (free GreenSock licence) |
 | `fonts/` | Mona Sans (Open Font License) |
 | `og.png` | Picture shown when the site is shared |
 | `build.py` | Builds the pages, `sitemap.xml` and `robots.txt` on every deploy |

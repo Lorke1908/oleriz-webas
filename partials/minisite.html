@@ -1,6 +1,12 @@
 <div class="mini">
-  <div class="mini-hero art" data-art="{{examples.1.art}}"><b>{{examples.1.headline}}</b><svg><use href="#art-{{examples.1.art}}"/></svg><i></i></div>
-  <div class="mini-row"><span class="art" data-art="donut"></span><span class="art" data-art="kettle"></span><span class="art" data-art="cosmetics"></span></div>
+  <div class="mini-bar"><b>{{websites.example_name}}</b><i></i><i></i></div>
+  <div class="mini-hero"><b>{{websites.example_heading}}</b><i></i></div>
+  <img class="mini-photo" src="{{websites.example_photo}}" alt="" width="900" height="920" loading="lazy" decoding="async">
+  <div class="mini-row">
+{{#websites.example_photos}}
+    <img src="{{.}}" alt="" width="420" height="420" loading="lazy" decoding="async">
+{{/websites.example_photos}}
+  </div>
   <div class="mini-lines"><i></i><i></i><i></i></div>
   <div class="mini-form"><i></i><i></i><b></b></div>
 </div>

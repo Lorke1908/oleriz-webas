@@ -164,7 +164,7 @@ def business_data(site, content, site_url):
         "knowsLanguage": LANG,
         "makesOffer": [
             {"@type": "Offer", "itemOffered": {"@type": "Service", "name": content[k]["heading"]}}
-            for k in ("ads", "websites")],
+            for k in ("ads", "websites", "automation")],
     }
     if site.get("office"):
         data["address"] = site["office"]

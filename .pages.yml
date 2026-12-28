@@ -1,6 +1,22 @@
 # Editing screens for Pages CMS (app.pagescms.org).
 # Field names must match the keys in content.lt.json and site.json.
 
+media:
+- name: foto
+  label: "Photos"
+  input: foto
+  output: /foto
+  extensions: [webp, jpg, jpeg, png]
+  rename: safe
+  maxsize: 3MB
+- name: darbai
+  label: "Our work screenshots"
+  input: darbai
+  output: /darbai
+  extensions: [webp, jpg, jpeg, png]
+  rename: safe
+  maxsize: 3MB
+
 content:
 - name: content_lt
   label: Website text
@@ -66,6 +82,14 @@ content:
       label: "Section: websites"
       type: string
       required: true
+    - name: automation
+      label: "Section: AI automation"
+      type: string
+      required: true
+    - name: work
+      label: "Section: our work"
+      type: string
+      required: true
     - name: process
       label: "Section: how we work"
       type: string
@@ -106,36 +130,29 @@ content:
       label: "Sponsored"
       type: string
       required: true
-  - name: examples
-    label: "Example ads"
-    description: "The first ad's name, headline and button are also used in the scroll story."
-    type: object
-    list: true
-    fields:
-    - name: art
-      label: "Picture"
-      type: select
-      required: true
+    - name: photo
+      label: "Big photo"
+      description: "2400 by 1746 pixels. Leave empty sky above the head, because the menu lies over the top of the photo"
+      type: image
       options:
-        values: [donut, massage, kettle, cosmetics]
-    - name: name
-      label: "Name"
-      type: string
+        media: foto
       required: true
-    - name: text
-      label: "Text"
-      type: text
+    - name: photo_medium
+      label: "The same photo, smaller"
+      description: "1400 by 1019 pixels, for smaller screens"
+      type: image
+      options:
+        media: foto
       required: true
-    - name: headline
-      label: "Headline"
-      type: string
-      required: true
-    - name: button
-      label: "Button"
-      type: string
+    - name: photo_phone
+      label: "Photo for phones"
+      description: "Upright, 1000 by 1310 pixels, also with empty sky at the top"
+      type: image
+      options:
+        media: foto
       required: true
   - name: story
-    label: "Scroll story: ad to website"
+    label: "Opening: ad to order"
     type: object
     fields:
     - name: word_1
@@ -147,29 +164,71 @@ content:
       type: string
       required: true
     - name: word_3
-      label: "Word 3: wrote"
+      label: "Word 3: ordered"
+      type: string
+      required: true
+    - name: ad_name
+      label: "Ad: company name"
+      type: string
+      required: true
+    - name: ad_text
+      label: "Ad: text"
+      type: text
+      required: true
+    - name: ad_headline
+      label: "Ad: headline"
+      type: string
+      required: true
+    - name: ad_button
+      label: "Ad: button"
       type: string
       required: true
     - name: site_heading
-      label: "Site heading"
+      label: "Shop heading"
       type: string
       required: true
     - name: site_text
-      label: "Site text"
+      label: "Shop text"
       type: text
       required: true
     - name: site_button
-      label: "Site button"
+      label: "Shop button"
       type: string
       required: true
     - name: toast_title
-      label: "Toast title"
+      label: "Enquiry: title"
       type: string
       required: true
     - name: toast_text
-      label: "Toast text"
+      label: "Enquiry: text"
       type: string
       required: true
+    - name: flavours
+      label: "Flavours (keep exactly 5)"
+      type: object
+      list: true
+      fields:
+      - name: name
+        label: "Name"
+        type: string
+        required: true
+      - name: color
+        label: "Shop colour"
+        description: "For example #FFB8D2"
+        type: string
+        required: true
+      - name: photo
+        label: "Picture without background"
+        type: image
+        options:
+          media: foto
+        required: true
+      - name: photo_above
+        label: "Picture from above, for the box"
+        type: image
+        options:
+          media: foto
+        required: true
   - name: ads
     label: "Section: Facebook ads"
     type: object
@@ -199,10 +258,26 @@ content:
       label: "Note that the ads are examples"
       type: text
       required: true
-    - name: test_headlines
-      label: "Three test headlines (keep exactly 3)"
-      type: string
+    - name: tests
+      label: "Three test ads (keep exactly 3, the middle one wins)"
+      type: object
       list: true
+      fields:
+      - name: photo
+        label: "Picture"
+        type: image
+        options:
+          media: foto
+        required: true
+      - name: color
+        label: "Background colour"
+        description: "For example #FFB8D2"
+        type: string
+        required: true
+      - name: headline
+        label: "Headline"
+        type: string
+        required: true
   - name: websites
     label: "Section: websites"
     type: object
@@ -228,6 +303,118 @@ content:
         label: "Body"
         type: text
         required: true
+    - name: example_name
+      label: "Example website: company name"
+      type: string
+      required: true
+    - name: example_heading
+      label: "Example website: heading"
+      type: string
+      required: true
+    - name: example_photo
+      label: "Example website: large photo"
+      type: image
+      options:
+        media: foto
+      required: true
+    - name: example_photos
+      label: "Example website: three small photos (keep exactly 3)"
+      type: image
+      options:
+        media: foto
+        multiple:
+          max: 3
+  - name: automation
+    label: "Section: AI automation"
+    type: object
+    fields:
+    - name: heading
+      label: "Heading"
+      type: string
+      required: true
+    - name: intro
+      label: "Intro"
+      type: text
+      required: true
+    - name: items
+      label: "What it does (keep exactly 4)"
+      type: object
+      list: true
+      fields:
+      - name: name
+        label: "Name"
+        type: string
+        required: true
+      - name: body
+        label: "Body"
+        type: text
+        required: true
+    - name: time_night
+      label: "Example: evening time"
+      type: string
+      required: true
+    - name: time_morning
+      label: "Example: morning time"
+      type: string
+      required: true
+    - name: message
+      label: "Example message (keep exactly 4 parts: need, thing, time, name)"
+      type: object
+      list: true
+      fields:
+      - name: text
+        label: "Words before the highlight"
+        type: string
+        required: true
+      - name: word
+        label: "Highlighted words"
+        type: string
+        required: true
+      - name: after
+        label: "Mark after it, for example a full stop"
+        type: string
+        required: false
+    - name: client_name
+      label: "Client card: name"
+      type: string
+      required: true
+    - name: client_item
+      label: "Client card: thing"
+      type: string
+      required: true
+    - name: client_need
+      label: "Client card: need"
+      type: string
+      required: true
+    - name: reply
+      label: "Reply card"
+      type: text
+      required: true
+    - name: quote
+      label: "Quote card (the last line is the total)"
+      type: object
+      list: true
+      fields:
+      - name: name
+        label: "Name"
+        type: string
+        required: true
+      - name: price
+        label: "Price"
+        type: string
+        required: true
+    - name: booking
+      label: "Booking card: time"
+      type: string
+      required: true
+    - name: approve
+      label: "Booking card: button"
+      type: string
+      required: true
+    - name: approved
+      label: "Booking card: button after the press"
+      type: string
+      required: true
   - name: work
     label: "Section: our work"
     type: object
@@ -254,12 +441,16 @@ content:
         type: text
         required: true
       - name: image_desktop
-        label: "Computer screenshot (file in the darbai folder)"
-        type: string
+        label: "Computer screenshot"
+        type: image
+        options:
+          media: darbai
         required: true
       - name: image_phone
-        label: "Phone screenshot (file in the darbai folder)"
-        type: string
+        label: "Phone screenshot"
+        type: image
+        options:
+          media: darbai
         required: true
       - name: points
         label: "What we did"
@@ -294,11 +485,11 @@ content:
       label: "Intro"
       type: text
       required: true
-    - name: yes
+    - name: "yes"
       label: "Yes"
       type: string
       required: true
-    - name: no
+    - name: "no"
       label: "No"
       type: string
       required: true
@@ -423,8 +614,13 @@ content:
         label: "Question"
         type: string
         required: true
+      - name: short
+        label: "Short answer, shown very large"
+        description: "One word, for example Taip."
+        type: string
+        required: true
       - name: answer
-        label: "Answer"
+        label: "The rest of the answer"
         type: text
         required: true
   - name: contact
