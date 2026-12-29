@@ -227,7 +227,7 @@
         "points": [
           {
             "name": "Logotipas",
-            "body": "Kubilas su garais, aiškiai matomas ir mažame ekrane."
+            "body": "Paprastos apvalios raidės, aiškiai įskaitomos ir mažame ekrane."
           },
           {
             "name": "Dizainas",
@@ -242,8 +242,8 @@
             "body": "Apie kiekvieną prekę galima paklausti tiesiai iš jos puslapio."
           }
         ],
-        "link": "",
-        "note": "Parduotuvė dar ruošiama atidarymui."
+        "link": "https://garuva.lt/",
+        "note": ""
       }
     ]
   },
